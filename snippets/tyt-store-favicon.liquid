@@ -1,0 +1,11 @@
+{%- liquid
+  capture tyt_seasonal_logo_file
+    render 'tyt-seasonal-logo-file'
+  endcapture
+  assign tyt_seasonal_logo = images[tyt_seasonal_logo_file]
+-%}
+{%- if tyt_seasonal_logo != blank -%}
+  <link rel="icon" href="{{ tyt_seasonal_logo | image_url: width: 32 }}">
+{%- elsif settings.favicon != blank -%}
+  <link rel="icon" href="{{ settings.favicon | image_url: width: 32, height: 32 }}" type="image/png">
+{%- endif -%}

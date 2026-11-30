@@ -7,7 +7,7 @@
   assign gift_image = section.settings.hero_image
   assign holiday_banner = 'https://cdn.shopify.com/s/files/1/0268/5442/4762/files/20261124215503_1012_2.png?v=1795607084'
 -%}
-<div class="tyt-gifts">
+<div class="tyt-gifts" style="--gift-frame-image: url('{{ 'tyt-christmas-pine-frame.png' | asset_url }}');">
   <div class="tyt-gifts__hero">
     <div class="tyt-gifts__intro">
       <span class="tyt-gifts__tree" aria-hidden="true">🎄</span>
@@ -53,7 +53,7 @@
                 <div><dt>Ball Sizes</dt><dd>{% for size in ball_sizes %}{{ size.label.value | escape }}{% unless forloop.last %}, {% endunless %}{% else %}—{% endfor %}</dd></div>
               </dl>
               {%- if mount_variant != blank -%}
-                <p><strong>{{ mount_variant.price | money }}</strong> <span>Mount only</span></p>
+                <p class="tyt-gifts__price"><strong>{{ mount_variant.price | money }}</strong> <span>Mount only</span></p>
               {%- endif -%}
               {% render 'tyt-gold-stock-meter', product: gift, product_key: mount_sku %}
               <div class="tyt-gifts__actions">

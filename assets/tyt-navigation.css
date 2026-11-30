@@ -39,18 +39,10 @@
   place-items: end center;
   flex: 0 0 20px;
   height: 23px;
-  background: linear-gradient(160deg, #ff8a00, #e31924 67%);
-  clip-path: polygon(51% 0, 72% 25%, 71% 43%, 86% 31%, 98% 57%, 98% 74%, 86% 90%, 67% 100%, 34% 100%, 13% 90%, 2% 72%, 7% 50%, 22% 31%, 31% 51%, 43% 29%);
+  background: linear-gradient(160deg, #67d9ff, #1467d6 68%);
+  clip-path: polygon(56% 0, 87% 0, 57% 41%, 88% 41%, 27% 100%, 41% 55%, 12% 55%);
 }
-.tyt-nav__deal-heat::after {
-  content: '';
-  width: 9px;
-  height: 11px;
-  margin-bottom: 2px;
-  background: #ffd15b;
-  clip-path: polygon(57% 0, 96% 57%, 100% 77%, 76% 100%, 25% 100%, 0 77%, 6% 55%, 25% 30%, 32% 57%);
-}
-.tyt-nav__deal-art { color: #111; font-family: 'Arial Black', Arial, sans-serif; font-size: 15px; font-style: italic; font-weight: 900; line-height: 1.2; letter-spacing: -.2px; text-transform: uppercase; }
+.tyt-nav__deal-art { color: #164d89; font-family: 'Arial Black', Arial, sans-serif; font-size: 15px; font-style: italic; font-weight: 900; line-height: 1.2; letter-spacing: -.2px; text-transform: uppercase; }
 .tyt-nav__deal-word {
   position: relative;
   display: inline-block;
@@ -239,7 +231,6 @@
   }
   .tyt-nav__deal-art { font-size: 12px; }
   .tyt-nav__deal-heat { flex-basis: 14px; height: 17px; }
-  .tyt-nav__deal-heat::after { width: 7px; height: 8px; }
 }
 
 .tyt-nav__item--christmas .header__menu-item { color: #174536; white-space: nowrap; }
@@ -292,4 +283,50 @@
 
 @media (max-width: 599px) {
   .tyt-nav__christmas-badge { padding-inline: 5px; font-size: 11px; }
+}
+
+.header-wrapper--christmas {
+  --holiday-nav-pine: #05291d;
+  --holiday-nav-forest: #123e2d;
+  --holiday-nav-gold: #f2cc78;
+  --holiday-nav-cream: #fff8ea;
+  border-bottom: 1px solid #d2b47c;
+  background: linear-gradient(180deg, var(--holiday-nav-forest), var(--holiday-nav-pine));
+}
+
+.header-wrapper--christmas .header > .header__heading-link,
+.header-wrapper--christmas .header__icon,
+.header-wrapper--christmas .header__inline-menu > .list-menu > li > a,
+.header-wrapper--christmas .header__inline-menu > .list-menu > li > header-menu > details > summary,
+.header-wrapper--christmas .tyt-nav__deal-art {
+  color: var(--holiday-nav-cream);
+}
+
+.header-wrapper--christmas .tyt-nav > .list-menu > .tyt-nav__item--deals > .tyt-nav__black-friday {
+  background: transparent;
+  color: var(--holiday-nav-cream);
+}
+
+.header-wrapper--christmas .header__inline-menu > .list-menu > li > a:hover,
+.header-wrapper--christmas .header__inline-menu > .list-menu > li > header-menu > details > summary:hover,
+.header-wrapper--christmas .header__icon:hover {
+  color: var(--holiday-nav-gold);
+}
+
+.header-wrapper--christmas .header__inline-menu > .list-menu > li > a:focus-visible,
+.header-wrapper--christmas .header__inline-menu > .list-menu > li > header-menu > details > summary:focus-visible,
+.header-wrapper--christmas .header__icon:focus-visible {
+  outline: 2px solid var(--holiday-nav-gold);
+  outline-offset: -2px;
+}
+
+.header-wrapper--christmas .tyt-nav__panel {
+  border-color: var(--holiday-nav-gold);
+  background: var(--holiday-nav-cream);
+}
+
+.header-wrapper--christmas .tyt-nav__item--christmas a[aria-current='page'] .tyt-nav__christmas-badge {
+  background: var(--holiday-nav-gold);
+  color: var(--holiday-nav-pine);
+  box-shadow: none;
 }

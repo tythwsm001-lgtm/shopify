@@ -1,0 +1,6 @@
+{%- liquid
+  assign now_seconds = 'now' | date: '%s' | plus: 0
+  if now_seconds >= 1795968000 and now_seconds < 1798790400
+    echo 'c6ee4052bd3afd4463fb695bedda6ea8.png'
+  endif
+-%}

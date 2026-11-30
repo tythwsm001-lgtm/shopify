@@ -13,6 +13,10 @@ tyt-black-friday-countdown { display: block; background: #111; color: #fff; }
 .tyt-bf-bar__digits i { margin: 0 2px; color: #fff; font-style: normal; }
 .tyt-bf-bar__cta { text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 .tyt-bf-bar:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+.tyt-bf-bar--cyber-monday .tyt-bf-bar__offer > strong { font-size: clamp(16px, 2vw, 20px); }
+.tyt-bf-bar--cyber-monday { background: #0b1c31; }
+.tyt-bf-bar--cyber-monday .tyt-bf-bar__offer > strong::after { background: #67d9ff; }
+.tyt-bf-bar--cyber-monday .tyt-bf-bar__saving strong { color: #67d9ff; }
 @media (max-width: 749px) {
   .tyt-bf-bar { gap: 5px 10px; padding: 7px 10px; font-size: 11px; }
   .tyt-bf-bar__offer { flex-basis: 100%; text-align: center; }

@@ -16,7 +16,7 @@
           <a href="{{ menu_link.url }}" class="header__menu-item list-menu__item link link--text focus-inset{% if is_campaign %} tyt-nav__black-friday{% endif %}"{% if menu_link.current %} aria-current="page"{% endif %}>
             {%- if is_campaign -%}
               <span class="tyt-nav__deal-heat" aria-hidden="true"></span>
-              <span class="tyt-nav__deal-art">{{ menu_link.title | escape }}</span>
+              <span class="tyt-nav__deal-art">CYBER MONDAY</span>
             {%- elsif gift_page_url != blank and menu_link.url == gift_page_url -%}
               <span class="tyt-nav__christmas-badge"><span aria-hidden="true">🎁</span> {{ menu_link.title | escape }}</span>
             {%- else -%}{{ menu_link.title | escape }}{%- endif -%}

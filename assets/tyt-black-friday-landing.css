@@ -252,9 +252,10 @@
 }
 
 .tyt-builder {
-  --deal-stripe-edge: #a51924;
-  --deal-stripe-fill: #63121a;
-  --deal-stripe-glow: #43131a;
+  --deal-stripe-edge: #4ba9ef;
+  --deal-stripe-fill: #184e85;
+  --deal-stripe-glow: #16395f;
+  --deal-cyber-label: #2166b5;
   color: var(--deal-white);
   background:
     linear-gradient(112deg, transparent 0 76%, var(--deal-stripe-edge) 76% 76.35%, var(--deal-stripe-fill) 76.35% 81%, transparent 81%),
@@ -269,7 +270,7 @@
   display: inline-block;
   margin-bottom: 7px;
   padding: 5px 24px 5px 10px;
-  background: var(--deal-red);
+  background: var(--deal-cyber-label);
   color: var(--deal-white);
   clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
   font-size: clamp(13px, 2vw, 17px);

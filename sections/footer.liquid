@@ -27,8 +27,14 @@
   }
 {%- endstyle -%}
 
+{%- liquid
+  capture tyt_seasonal_logo_file
+    render 'tyt-seasonal-logo-file'
+  endcapture
+  assign tyt_seasonal_logo = images[tyt_seasonal_logo_file]
+-%}
 <footer class="footer tyt-footer color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
-  {%- assign tyt_footer_mark = settings.brand_image | default: settings.logo -%}
+  {%- assign tyt_footer_mark = tyt_seasonal_logo | default: settings.brand_image | default: settings.logo -%}
   {%- if tyt_footer_mark != blank -%}
     <div class="tyt-footer__watermark" aria-hidden="true">
       {{ tyt_footer_mark | image_url: width: 640 | image_tag: alt: '', loading: 'lazy' }}
@@ -156,20 +162,26 @@
                       {%- endif -%}
                     </div>
                   {%- when 'image' -%}
+                    {%- liquid
+                      assign footer_image = block.settings.image
+                      if tyt_seasonal_logo != blank and footer_image.src contains 'd399f91e9ac51dcecc12c1e07c8b7f6.png'
+                        assign footer_image = tyt_seasonal_logo
+                      endif
+                    -%}
                     <div class="footer-block__details-content footer-block-image {{ block.settings.alignment }}">
-                      {%- if block.settings.image != blank -%}
+                      {%- if footer_image != blank -%}
                         {%- assign image_size_2x = block.settings.image_width | times: 2 | at_most: 5760 -%}
                         <div
                           class="footer-block__image-wrapper"
                           style="max-width: min(100%, {{ block.settings.image_width }}px);"
                         >
                           <img
-                            srcset="{{ block.settings.image | image_url: width: block.settings.image_width }}, {{ block.settings.image | image_url: width: image_size_2x }} 2x"
-                            src="{{ block.settings.image | image_url: width: 760 }}"
-                            alt="{{ block.settings.image.alt | escape }}"
+                            srcset="{{ footer_image | image_url: width: block.settings.image_width }}, {{ footer_image | image_url: width: image_size_2x }} 2x"
+                            src="{{ footer_image | image_url: width: 760 }}"
+                            alt="{{ footer_image.alt | escape }}"
                             loading="lazy"
-                            width="{{ block.settings.image.width }}"
-                            height="{{ block.settings.image.height }}"
+                            width="{{ footer_image.width }}"
+                            height="{{ footer_image.height }}"
                           >
                         </div>
                       {%- else -%}
