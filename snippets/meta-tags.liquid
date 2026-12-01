@@ -1,13 +1,14 @@
 {%- doc -%}
   Renders Open Graph and Twitter metadata for the current page.
 
+  @param {string} [seo_title] - Shared search and social title.
   @param {string} [seo_description] - Shared search and social description.
 
   @example
   {% render 'meta-tags' %}
 {%- enddoc -%}
 {%- liquid
-  assign og_title = page_title | default: shop.name
+  assign og_title = seo_title | default: page_title | default: shop.name
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
   assign og_description = seo_description | default: page_description | default: shop.description | default: shop.name

@@ -203,15 +203,15 @@
   .tyt-nav__label-full { display: none; }
   .tyt-nav__label-short { display: inline; }
 
-  /* The current five-item menu fits in two rows with the sale in the first row. */
-  .tyt-nav > .list-menu:has(> .tyt-nav__item--deals:first-child):has(> li:nth-child(5):last-child) {
+  /* Keep Christmas Gifts and Ball Mounts together in the first row. */
+  .tyt-nav > .list-menu:has(> .tyt-nav__item--christmas:first-child):has(> li:nth-child(5):last-child) {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
-  .tyt-nav > .list-menu:has(> .tyt-nav__item--deals:first-child):has(> li:nth-child(5):last-child) > li {
+  .tyt-nav > .list-menu:has(> .tyt-nav__item--christmas:first-child):has(> li:nth-child(5):last-child) > li {
     grid-column: span 2;
   }
-  .tyt-nav > .list-menu:has(> .tyt-nav__item--deals:first-child):has(> li:nth-child(5):last-child) > li:nth-child(-n+2) {
+  .tyt-nav > .list-menu:has(> .tyt-nav__item--christmas:first-child):has(> li:nth-child(5):last-child) > li:nth-child(-n+2) {
     grid-column: span 3;
   }
   .tyt-nav > .list-menu > li > a,
@@ -287,11 +287,10 @@
 
 .header-wrapper--christmas {
   --holiday-nav-pine: #05291d;
-  --holiday-nav-forest: #123e2d;
   --holiday-nav-gold: #f2cc78;
   --holiday-nav-cream: #fff8ea;
-  border-bottom: 1px solid #d2b47c;
-  background: linear-gradient(180deg, var(--holiday-nav-forest), var(--holiday-nav-pine));
+  border-bottom: 0;
+  background: var(--holiday-nav-pine);
 }
 
 .header-wrapper--christmas .header > .header__heading-link,

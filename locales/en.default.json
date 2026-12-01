@@ -413,7 +413,7 @@
       "taxes_included": "Taxes included.",
       "duties_included": "Duties included.",
       "duties_and_taxes_included": "Duties and taxes included.",
-      "shipping_policy_html": "<img src=\"https://cdn.shopify.com/s/files/1/0268/5442/4762/files/BlackFriday_V6_PriceProtected_HD_1200x400_b87001fd-a406-48bc-8a4f-92cd4842d0c4.gif?v=1794539203\" alt=\"Black Friday price is live. Price protected. Subscriber codes still stack.\" width=\"1200\" height=\"400\" style=\"display:block;width:100%;max-width:1200px;height:auto;margin:6px 0 14px;\">"
+      "shipping_policy_html": "<a href=\"{{ link }}\">Shipping</a> calculated at checkout."
     },
     "modal": {
       "label": "Media gallery"

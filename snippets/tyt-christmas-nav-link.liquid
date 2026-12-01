@@ -1,9 +1,8 @@
 {%- assign gift_page = pages['christmas-gifts'] -%}
-{%- assign menu_urls = section.settings.menu.links | map: 'url' -%}
-{%- unless menu_urls contains gift_page.url -%}
+{%- assign gift_page_url = gift_page.url -%}
+{%- assign gift_menu_item = section.settings.menu.links | where: 'url', gift_page_url | first -%}
 <li{% unless drawer %} class="tyt-nav__item tyt-nav__item--christmas"{% endunless %}>
-  <a class="{% if drawer %}menu-drawer__menu-item{% else %}header__menu-item{% endif %} list-menu__item link link--text focus-inset" href="{% if gift_page != blank %}{{ gift_page.url }}{% else %}{{ routes.root_url }}products/tyt-adjustable-truck-trailer-hitch-for-2-5-inch-receiver-6-drop-rise-tow-hitch-with-dual-balls-2-2-5-16gold-includes-two-pin-locks-hitch-tightener{% endif %}">
-    <span class="tyt-nav__christmas-badge"><span aria-hidden="true">🎁</span> Christmas Gifts</span>
+  <a class="{% if drawer %}menu-drawer__menu-item{% else %}header__menu-item{% endif %} list-menu__item link link--text focus-inset" href="{% if gift_page != blank %}{{ gift_menu_item.url | default: gift_page_url }}{% else %}{{ routes.root_url }}products/tyt-adjustable-truck-trailer-hitch-for-2-5-inch-receiver-6-drop-rise-tow-hitch-with-dual-balls-2-2-5-16gold-includes-two-pin-locks-hitch-tightener{% endif %}"{% if gift_menu_item.current or page.handle == 'christmas-gifts' %} aria-current="page"{% endif %}>
+    <span class="tyt-nav__christmas-badge"><span aria-hidden="true">🎁</span> {{ gift_menu_item.title | default: 'Christmas Gifts' | escape }}</span>
   </a>
 </li>
-{%- endunless -%}

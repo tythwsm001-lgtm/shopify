@@ -18,7 +18,7 @@
       "type": "custom-liquid",
       "name": "t:sections.custom-liquid.presets.name",
       "settings": {
-        "custom_liquid": "{% render 'tyt-black-friday-countdown' %}",
+        "custom_liquid": "{% render 'tyt-christmas-announcement' %}",
         "color_scheme": "",
         "padding_top": 0,
         "padding_bottom": 0

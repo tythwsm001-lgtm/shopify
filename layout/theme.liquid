@@ -13,11 +13,15 @@
       <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
     {%- endunless -%}
 
+    {%- assign storefront_page_title = page_title -%}
+    {%- if request.page_type == 'collection' and collection.handle == 'deals' -%}
+      {%- assign storefront_page_title = 'Towing Deals' -%}
+    {%- endif -%}
     <title>
-      {{ page_title }}
+      {{ storefront_page_title }}
       {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
       {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
-      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+      {%- unless storefront_page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
     </title>
 
     {%- capture tyt_seo_description -%}{%- render 'tyt-seo-description' -%}{%- endcapture -%}
@@ -25,7 +29,7 @@
       <meta name="description" content="{{ tyt_seo_description | escape }}">
     {% endif %}
 
-    {% render 'meta-tags', seo_description: tyt_seo_description %}
+    {% render 'meta-tags', seo_title: storefront_page_title, seo_description: tyt_seo_description %}
     {% if request.page_type == '404' or request.page_type == 'search' %}
       <meta name="robots" content="noindex,follow">
     {% endif %}
@@ -281,7 +285,6 @@
     {% endstyle %}
 
     {{ 'base.css' | asset_url | stylesheet_tag }}
-    {{ 'tyt-black-friday-badge.css' | asset_url | stylesheet_tag }}
     {{ 'tyt-receiver-colors.css' | asset_url | stylesheet_tag }}
     {{ 'tyt-receiver-fit-note.css' | asset_url | stylesheet_tag }}
     <link rel="stylesheet" href="{{ 'component-cart-items.css' | asset_url }}" media="print" onload="this.media='all'">
@@ -368,7 +371,6 @@
       {%- endif -%}
     </main>
 
-    {% render 'tyt-black-friday-countdown', footer_promo: true %}
     {% sections 'footer-group' %}
 
     <ul hidden>

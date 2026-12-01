@@ -27,7 +27,7 @@
 -%}
 {%- if clearance_product.available -%}
 {{ 'tyt-mount-clearance.css' | asset_url | stylesheet_tag }}
-<tyt-black-friday-countdown class="tyt-mount-clearance" data-end="{% render 'tyt-black-friday-deadline' %}" data-hide-on-end hidden>
+<div class="tyt-mount-clearance">
   <div class="tyt-mount-clearance__offer">
     <div>
       <span class="tyt-mount-clearance__badge"><span aria-hidden="true">&#127873;</span> Get Christmas Gift-Ready</span>
@@ -46,15 +46,10 @@
       <span>TYT {{ receiver_size }}″ Gold Dual-Ball Mount</span>
     </div>
   {%- endunless -%}
-  <div class="tyt-mount-clearance__footer">
-    <div class="tyt-mount-clearance__timer" role="timer" aria-live="off">
-      <span>Ends in</span>
-      <span class="tyt-mount-clearance__digits"><b data-days>--</b>d <b data-hours>--</b>h <b data-minutes>--</b>m <b data-seconds>--</b>s</span>
-    </div>
-    {%- unless product.handle == clearance_handle -%}
+  {%- unless product.handle == clearance_handle -%}
+    <div class="tyt-mount-clearance__footer">
       <a class="tyt-mount-clearance__link" href="{{ clearance_product.url }}">Shop the Gift <span aria-hidden="true">→</span></a>
-    {%- endunless -%}
-  </div>
-</tyt-black-friday-countdown>
-<script src="{{ 'tyt-black-friday-countdown.js' | asset_url }}" defer="defer"></script>
+    </div>
+  {%- endunless -%}
+</div>
 {%- endif -%}

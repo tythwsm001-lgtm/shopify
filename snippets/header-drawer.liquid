@@ -32,7 +32,9 @@
           <nav class="menu-drawer__navigation">
             <ul class="menu-drawer__menu has-submenu list-menu" role="list">
               {% render 'tyt-christmas-nav-link', drawer: true %}
-    {%- for link in section.settings.menu.links -%}
+              {%- assign gift_page_url = pages['christmas-gifts'].url -%}
+              {%- for link in section.settings.menu.links -%}
+                {%- if link.url contains '/collections/deals' or gift_page_url != blank and link.url == gift_page_url -%}{%- continue -%}{%- endif -%}
                 <li>
                   {%- if link.links != blank -%}
                     <details id="Details-menu-drawer-menu-item-{{ forloop.index }}">

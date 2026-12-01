@@ -33,13 +33,29 @@
       tabindex="0"
     >
       {%- liquid
-        if product.selected_or_first_available_variant.featured_media != null
-          assign media = product.selected_or_first_available_variant.featured_media
+        capture retired_media_ids
+          render 'tyt-retired-promo-media', media_items: product.media
+        endcapture
+        assign storefront_media = product.media | slice: 0, 0
+        for item in product.media
+          assign item_key = item.id | prepend: '|' | append: '|'
+          unless retired_media_ids contains item_key
+            assign regular_item = product.media | slice: forloop.index0, 1
+            assign storefront_media = storefront_media | concat: regular_item
+          endunless
+        endfor
+        assign featured_media = product.selected_or_first_available_variant.featured_media
+        assign featured_key = featured_media.id | prepend: '|' | append: '|'
+        if retired_media_ids contains featured_key
+          assign featured_media = storefront_media | first
+        endif
+        if featured_media != null
+          assign media = featured_media
           render 'product-media', media: media, loop: section.settings.enable_video_looping, variant_image: section.settings.hide_variants
         endif
       -%}
 
-      {%- for media in product.media -%}
+      {%- for media in storefront_media -%}
         {%- liquid
           if section.settings.hide_variants and variant_images contains media.src or variant_images contains media.id
             assign variant_image = true
@@ -47,7 +63,7 @@
             assign variant_image = false
           endif
 
-          unless media.id == product.selected_or_first_available_variant.featured_media.id
+          unless media.id == featured_media.id
             render 'product-media', media: media, loop: section.settings.enable_video_looping, variant_image: variant_image
           endunless
         -%}

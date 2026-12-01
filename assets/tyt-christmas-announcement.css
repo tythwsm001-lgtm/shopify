@@ -1,0 +1,18 @@
+.tyt-christmas-announcement {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 12px;
+  border-bottom: 1px solid #d2b47c;
+  background: #05291d;
+  color: #fff8ea;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+.tyt-christmas-announcement span { color: #f2cc78; }
+.tyt-christmas-announcement:hover { text-decoration: underline; }
+.tyt-christmas-announcement:focus-visible { outline: 2px solid #f2cc78; outline-offset: -3px; }

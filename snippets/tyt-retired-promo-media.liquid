@@ -1,0 +1,7 @@
+{%- for item in media_items -%}
+  {%- assign image_name = item.preview_image.src | downcase -%}
+  {%- assign image_alt = item.alt | downcase -%}
+  {%- if image_name contains 'blackfriday' or image_name contains 'black-friday' or image_name contains 'black_friday' or image_name contains 'cybermonday' or image_name contains 'cyber-monday' or image_name contains 'cyber_monday' or image_alt contains 'black friday' or image_alt contains 'cyber monday' -%}
+    |{{ item.id }}|
+  {%- endif -%}
+{%- endfor -%}

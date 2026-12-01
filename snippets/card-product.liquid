@@ -14,27 +14,34 @@
 
 {%- if card_product and card_product != empty -%}
 
+  {%- capture retired_media_ids -%}
+    {%- render 'tyt-retired-promo-media', media_items: card_product.media -%}
+  {%- endcapture -%}
   {%- liquid
-    assign ratio = 1
-    assign show_bf_badge = false
-    assign bf_now = 'now' | date: '%s' | plus: 0
-    capture bf_deadline
-      render 'tyt-black-friday-deadline'
-    endcapture
-    assign bf_end = bf_deadline | date: '%s' | plus: 0
-    if card_product.available and card_product.featured_media and bf_now < bf_end
-      for bf_variant in card_product.variants
-        if bf_variant.available and bf_variant.compare_at_price > bf_variant.price
-          assign show_bf_badge = true
+    assign display_featured_media = card_product.featured_media
+    assign display_secondary_media = card_product.media[1]
+    if retired_media_ids != blank
+      assign display_featured_media = nil
+      assign display_secondary_media = nil
+      for item in card_product.media
+        assign media_key = item.id | prepend: '|' | append: '|'
+        if retired_media_ids contains media_key
+          continue
+        endif
+        if display_featured_media == nil
+          assign display_featured_media = item
+        else
+          assign display_secondary_media = item
           break
         endif
       endfor
     endif
 
-    if card_product.featured_media and media_aspect_ratio == 'portrait'
+    assign ratio = 1
+    if display_featured_media and media_aspect_ratio == 'portrait'
       assign ratio = 0.8
-    elsif card_product.featured_media and media_aspect_ratio == 'adapt'
-      assign ratio = card_product.featured_media.aspect_ratio
+    elsif display_featured_media and media_aspect_ratio == 'adapt'
+      assign ratio = display_featured_media.aspect_ratio
     endif
 
     if ratio == 0 or ratio == null
@@ -45,34 +52,28 @@
   <product-component
     view-event-payload="{{ card_product | standard_event_data: 'view', context: product_view_context | escape }}"
   >
-    <div class="card-wrapper product-card-wrapper underline-links-hover{% if horizontal_class %} tyt-ball-mount-card{% endif %}{% if show_bf_badge %} tyt-bf-card{% endif %}">
+    <div class="card-wrapper product-card-wrapper underline-links-hover{% if horizontal_class %} tyt-ball-mount-card{% endif %}">
       <div
         class="
           card card--{{ settings.card_style }}
-          {% if card_product.featured_media %} card--media{% else %} card--text{% endif %}
+          {% if display_featured_media %} card--media{% else %} card--text{% endif %}
           {% if settings.card_style == 'card' %} color-{{ settings.card_color_scheme }} gradient{% endif %}
           {% if image_shape and image_shape != 'default' %} card--shape{% endif %}
           {% if extend_height %} card--extend-height{% endif %}
-          {% if card_product.featured_media == nil and settings.card_style == 'card' %} ratio{% endif %}
+          {% if display_featured_media == nil and settings.card_style == 'card' %} ratio{% endif %}
           {% if horizontal_class %} card--horizontal{% endif %}
         "
         style="--ratio-percent: {{ 1 | divided_by: ratio | times: 100 }}%;"
       >
 
-          {%- if show_bf_badge -%}
-            <div class="tyt-bf-card__campaign">
-              <span class="tyt-bf-badge__title">BLACK FRIDAY</span>
-              <span class="tyt-bf-badge__deal">DEAL</span>
-            </div>
-          {%- endif -%}
         <div
-          class="card__inner {% if settings.card_style == 'standard' %}color-{{ settings.card_color_scheme }} gradient{% endif %}{% if card_product.featured_media or settings.card_style == 'standard' %} ratio{% endif %}"
+          class="card__inner {% if settings.card_style == 'standard' %}color-{{ settings.card_color_scheme }} gradient{% endif %}{% if display_featured_media or settings.card_style == 'standard' %} ratio{% endif %}"
           style="--ratio-percent: {{ 1 | divided_by: ratio | times: 100 }}%;"
         >
 
 
 
-          {%- if card_product.featured_media -%}
+          {%- if display_featured_media -%}
 
             <div class="card__media{% if image_shape and image_shape != 'default' %} shape--{{ image_shape }} color-{{ settings.card_color_scheme }} gradient{% endif %}">
 
@@ -82,46 +83,46 @@
 
                 <img
                   srcset="
-                    {%- if card_product.featured_media.width >= 165 -%}{{ card_product.featured_media | image_url: width: 165 }} 165w,{%- endif -%}
-                    {%- if card_product.featured_media.width >= 360 -%}{{ card_product.featured_media | image_url: width: 360 }} 360w,{%- endif -%}
-                    {%- if card_product.featured_media.width >= 533 -%}{{ card_product.featured_media | image_url: width: 533 }} 533w,{%- endif -%}
-                    {%- if card_product.featured_media.width >= 720 -%}{{ card_product.featured_media | image_url: width: 720 }} 720w,{%- endif -%}
-                    {%- if card_product.featured_media.width >= 940 -%}{{ card_product.featured_media | image_url: width: 940 }} 940w,{%- endif -%}
-                    {%- if card_product.featured_media.width >= 1066 -%}{{ card_product.featured_media | image_url: width: 1066 }} 1066w,{%- endif -%}
-                    {{ card_product.featured_media | image_url }} {{ card_product.featured_media.width }}w
+                    {%- if display_featured_media.width >= 165 -%}{{ display_featured_media | image_url: width: 165 }} 165w,{%- endif -%}
+                    {%- if display_featured_media.width >= 360 -%}{{ display_featured_media | image_url: width: 360 }} 360w,{%- endif -%}
+                    {%- if display_featured_media.width >= 533 -%}{{ display_featured_media | image_url: width: 533 }} 533w,{%- endif -%}
+                    {%- if display_featured_media.width >= 720 -%}{{ display_featured_media | image_url: width: 720 }} 720w,{%- endif -%}
+                    {%- if display_featured_media.width >= 940 -%}{{ display_featured_media | image_url: width: 940 }} 940w,{%- endif -%}
+                    {%- if display_featured_media.width >= 1066 -%}{{ display_featured_media | image_url: width: 1066 }} 1066w,{%- endif -%}
+                    {{ display_featured_media | image_url }} {{ display_featured_media.width }}w
                   "
-                  src="{{ card_product.featured_media | image_url: width: 533 }}"
+                  src="{{ display_featured_media | image_url: width: 533 }}"
                   sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
-                  alt="{{ card_product.featured_media.alt | default: card_product.title | escape }}"
+                  alt="{{ display_featured_media.alt | default: card_product.title | escape }}"
                   class="motion-reduce"
                   {% unless lazy_load == false %}
                     loading="lazy"
                   {% endunless %}
-                  width="{{ card_product.featured_media.width }}"
-                  height="{{ card_product.featured_media.height }}"
+                  width="{{ display_featured_media.width }}"
+                  height="{{ display_featured_media.height }}"
                 >
 
                 {% comment %}theme-check-enable ImgLazyLoading{% endcomment %}
 
-                {%- if card_product.media[1] != null and show_secondary_image -%}
+                {%- if display_secondary_media != null and show_secondary_image -%}
 
                   <img
                     srcset="
-                      {%- if card_product.media[1].width >= 165 -%}{{ card_product.media[1] | image_url: width: 165 }} 165w,{%- endif -%}
-                      {%- if card_product.media[1].width >= 360 -%}{{ card_product.media[1] | image_url: width: 360 }} 360w,{%- endif -%}
-                      {%- if card_product.media[1].width >= 533 -%}{{ card_product.media[1] | image_url: width: 533 }} 533w,{%- endif -%}
-                      {%- if card_product.media[1].width >= 720 -%}{{ card_product.media[1] | image_url: width: 720 }} 720w,{%- endif -%}
-                      {%- if card_product.media[1].width >= 940 -%}{{ card_product.media[1] | image_url: width: 940 }} 940w,{%- endif -%}
-                      {%- if card_product.media[1].width >= 1066 -%}{{ card_product.media[1] | image_url: width: 1066 }} 1066w,{%- endif -%}
-                      {{ card_product.media[1] | image_url }} {{ card_product.media[1].width }}w
+                      {%- if display_secondary_media.width >= 165 -%}{{ display_secondary_media | image_url: width: 165 }} 165w,{%- endif -%}
+                      {%- if display_secondary_media.width >= 360 -%}{{ display_secondary_media | image_url: width: 360 }} 360w,{%- endif -%}
+                      {%- if display_secondary_media.width >= 533 -%}{{ display_secondary_media | image_url: width: 533 }} 533w,{%- endif -%}
+                      {%- if display_secondary_media.width >= 720 -%}{{ display_secondary_media | image_url: width: 720 }} 720w,{%- endif -%}
+                      {%- if display_secondary_media.width >= 940 -%}{{ display_secondary_media | image_url: width: 940 }} 940w,{%- endif -%}
+                      {%- if display_secondary_media.width >= 1066 -%}{{ display_secondary_media | image_url: width: 1066 }} 1066w,{%- endif -%}
+                      {{ display_secondary_media | image_url }} {{ display_secondary_media.width }}w
                     "
-                    src="{{ card_product.media[1] | image_url: width: 533 }}"
+                    src="{{ display_secondary_media | image_url: width: 533 }}"
                     sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
-                    alt="{{ card_product.media[1].alt | default: card_product.title | escape }}"
+                    alt="{{ display_secondary_media.alt | default: card_product.title | escape }}"
                     class="motion-reduce"
                     loading="lazy"
-                    width="{{ card_product.media[1].width }}"
-                    height="{{ card_product.media[1].height }}"
+                    width="{{ display_secondary_media.width }}"
+                    height="{{ display_secondary_media.height }}"
                   >
 
                 {%- endif -%}
@@ -137,7 +138,7 @@
 
               <h3
                 class="card__heading"
-                {% if card_product.featured_media == null and settings.card_style == 'standard' %}
+                {% if display_featured_media == null and settings.card_style == 'standard' %}
                   id="title-{{ section_id }}-{{ card_product.id }}"
                 {% endif %}
               >
@@ -188,8 +189,8 @@
           <div class="card__information">
 
             <h3
-              class="card__heading{% if card_product.featured_media or settings.card_style == 'standard' %} h5{% endif %}"
-              {% if card_product.featured_media or settings.card_style == 'card' %}
+              class="card__heading{% if display_featured_media or settings.card_style == 'standard' %} h5{% endif %}"
+              {% if display_featured_media or settings.card_style == 'card' %}
                 id="title-{{ section_id }}-{{ card_product.id }}"
               {% endif %}
             >
@@ -719,7 +720,7 @@
 
                         <div class="quick-add__info">
 
-                          {%- if card_product.featured_media -%}
+                          {%- if display_featured_media -%}
 
                             <div class="quick-add__product-media">
 
@@ -729,23 +730,23 @@
 
                                 <img
                                   srcset="
-                                    {%- if card_product.featured_media.width >= 165 -%}{{ card_product.featured_media | image_url: width: 165 }} 165w,{%- endif -%}
-                                    {%- if card_product.featured_media.width >= 360 -%}{{ card_product.featured_media | image_url: width: 360 }} 360w,{%- endif -%}
-                                    {%- if card_product.featured_media.width >= 533 -%}{{ card_product.featured_media | image_url: width: 533 }} 533w,{%- endif -%}
-                                    {%- if card_product.featured_media.width >= 720 -%}{{ card_product.featured_media | image_url: width: 720 }} 720w,{%- endif -%}
-                                    {%- if card_product.featured_media.width >= 940 -%}{{ card_product.featured_media | image_url: width: 940 }} 940w,{%- endif -%}
-                                    {%- if card_product.featured_media.width >= 1066 -%}{{ card_product.featured_media | image_url: width: 1066 }} 1066w,{%- endif -%}
-                                    {{ card_product.featured_media | image_url }} {{ card_product.featured_media.width }}w
+                                    {%- if display_featured_media.width >= 165 -%}{{ display_featured_media | image_url: width: 165 }} 165w,{%- endif -%}
+                                    {%- if display_featured_media.width >= 360 -%}{{ display_featured_media | image_url: width: 360 }} 360w,{%- endif -%}
+                                    {%- if display_featured_media.width >= 533 -%}{{ display_featured_media | image_url: width: 533 }} 533w,{%- endif -%}
+                                    {%- if display_featured_media.width >= 720 -%}{{ display_featured_media | image_url: width: 720 }} 720w,{%- endif -%}
+                                    {%- if display_featured_media.width >= 940 -%}{{ display_featured_media | image_url: width: 940 }} 940w,{%- endif -%}
+                                    {%- if display_featured_media.width >= 1066 -%}{{ display_featured_media | image_url: width: 1066 }} 1066w,{%- endif -%}
+                                    {{ display_featured_media | image_url }} {{ display_featured_media.width }}w
                                   "
-                                  src="{{ card_product.featured_media | image_url: width: 533 }}"
+                                  src="{{ display_featured_media | image_url: width: 533 }}"
                                   sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
-                                  alt="{{ card_product.featured_media.alt | escape }}"
+                                  alt="{{ display_featured_media.alt | escape }}"
                                   class="motion-reduce"
                                   {% unless lazy_load == false %}
                                     loading="lazy"
                                   {% endunless %}
-                                  width="{{ card_product.featured_media.width }}"
-                                  height="{{ card_product.featured_media.height }}"
+                                  width="{{ display_featured_media.width }}"
+                                  height="{{ display_featured_media.height }}"
                                 >
 
                                 {% comment %}theme-check-enable ImgLazyLoading{% endcomment %}

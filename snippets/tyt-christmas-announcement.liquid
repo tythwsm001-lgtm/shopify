@@ -1,0 +1,7 @@
+{%- assign christmas_page = pages['christmas-gifts'] -%}
+{%- if christmas_page != blank and page.handle != 'christmas-gifts' -%}
+  {{ 'tyt-christmas-announcement.css' | asset_url | stylesheet_tag }}
+  <a class="tyt-christmas-announcement" href="{{ christmas_page.url }}">
+    <span aria-hidden="true">✦</span> Christmas Gifts for Truck Owners <span aria-hidden="true">→</span>
+  </a>
+{%- endif -%}
