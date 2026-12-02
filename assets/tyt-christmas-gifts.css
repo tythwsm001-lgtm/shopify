@@ -136,10 +136,10 @@
 .tyt-gifts__fit p { margin: 10px 0 0; line-height: 1.5; }
 .tyt-gifts__products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 2vw, 24px); margin-top: 18px; }
 .tyt-gifts__card { display: flex; min-width: 0; flex-direction: column; border: 1px solid var(--gift-line); border-radius: 10px; overflow: clip; background: var(--gift-cream); color: var(--gift-pine); }
-.tyt-gifts__product-image { display: block; width: 100%; height: auto; aspect-ratio: 1.2; max-height: 335px; object-fit: contain; background: var(--gift-paper); border-bottom: 3px solid var(--gift-gold); }
+.tyt-gifts__product-image { display: block; width: 100%; height: auto; aspect-ratio: 1.2; max-height: 335px; object-fit: contain; background: var(--gift-paper); border-bottom: 3px solid var(--tyt-fit-color); }
 .tyt-gifts__card-body { flex: 1; display: flex; align-items: stretch; flex-direction: column; padding: clamp(8px, 2vw, 20px); }
 .tyt-gifts__card-body h3 { min-height: 2.5em; margin: 0; color: inherit; font-size: clamp(14px, 2.3vw, 23px); line-height: 1.25; font-weight: 750; }
-.tyt-gifts__receiver { align-self: flex-start; margin: 0 0 7px; padding: 3px 7px; border-radius: 4px; background: var(--gift-pine); color: var(--gift-gold); font-size: clamp(11px, 1.8vw, 15px); font-weight: 700; }
+.tyt-gifts__receiver { align-self: flex-start; margin: 0 0 7px; font-size: clamp(11px, 1.8vw, 15px); }
 .tyt-gifts__specs { margin: 8px 0 0; padding-inline: clamp(6px, 1.4vw, 14px); border-radius: 5px; background: var(--gift-frost); }
 .tyt-gifts__specs div { min-height: 54px; padding: 6px 0; font-size: clamp(11px, 1.6vw, 15px); line-height: 1.35; }
 .tyt-gifts__specs div + div { border-top: 1px solid var(--gift-line); }
