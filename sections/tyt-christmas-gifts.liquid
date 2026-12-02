@@ -3,7 +3,15 @@
 {%- capture mount_catalog -%}{%- render 'tyt-ball-mount-models' -%}{%- endcapture -%}
 {%- liquid
   assign mount_models = mount_catalog | split: ';'
-  assign gift_models = '049,050,039,054,001,002' | split: ','
+  assign gift_groups = '049,050;039,054,001,002' | split: ';'
+  for model_row in mount_models
+    assign model = model_row | strip | split: '|'
+    if model[0] == '049'
+      assign gold_two = all_products[model[3]]
+    elsif model[0] == '050'
+      assign gold_two_half = all_products[model[3]]
+    endif
+  endfor
   assign gift_image = section.settings.hero_image
   assign holiday_banner = 'https://cdn.shopify.com/s/files/1/0268/5442/4762/files/14668857e390a503b6afa2bcff4fa77a_ca984b72-0b43-4a15-8dad-bb4de5685f3b.jpg?v=1796090871'
 -%}
@@ -12,11 +20,28 @@
     <div class="tyt-gifts__intro">
       <h1>Christmas Gifts for Truck Owners</h1>
       <div class="tyt-gifts__offer">
-        <strong>Save $20</strong>
-        <p>Enter code <b>1225</b> at checkout on the Gold Dual-Ball Mounts.</p>
-        <small>Limited quantities available</small>
+        <p><strong>Save $20</strong> on eligible Gold Dual-Ball Mounts.</p>
+        <p>Choose the receiver size that fits their truck.</p>
+        <small>Use code <b>1225</b> at checkout.</small>
       </div>
-      <a class="tyt-gifts__shop" href="#GiftSelection-{{ section.id }}">Compare 2″ and 2.5″ <span aria-hidden="true">↓</span></a>
+      <div class="tyt-gifts__size-links">
+        {%- if gold_two != blank -%}
+          <a class="tyt-gifts__shop" data-tyt-fit="2" href="{{ gold_two.url }}">Shop 2″ Receiver</a>
+        {%- endif -%}
+        {%- if gold_two_half != blank -%}
+          <a class="tyt-gifts__shop" data-tyt-fit="2.5" href="{{ gold_two_half.url }}">Shop 2.5″ Receiver</a>
+        {%- endif -%}
+      </div>
+      <details class="tyt-gifts__measure">
+        <summary>Not sure? How to measure</summary>
+        <div class="tyt-gifts__measure-content">
+          <div class="tyt-gifts__diagram" aria-hidden="true">
+            <span class="tyt-gifts__receiver-opening"><span></span></span>
+            <span>Inside width</span>
+          </div>
+          <p>At the rear of the truck, measure across the <strong>inside edges of the square receiver opening</strong>. Confirm its inside height matches too. The hitch ball diameter is a separate measurement.</p>
+        </div>
+      </details>
     </div>
     <div class="tyt-gifts__visual">
       {%- if gift_image != blank -%}
@@ -27,73 +52,83 @@
     </div>
   </div>
 
-  <div id="GiftSelection-{{ section.id }}" class="tyt-gifts__selection">
-    <div class="tyt-gifts__fit">
-      <h2>Choose the right receiver size</h2>
-      <p>Measure the inside width and height of the truck’s receiver opening, then choose the matching size.</p>
-    </div>
-    <div class="tyt-gifts__products">
-      {%- for model_code in gift_models -%}
-        {%- liquid
-          assign model = nil
-          for model_row in mount_models
-            assign candidate_model = model_row | strip | split: '|'
-            if candidate_model[0] == model_code
-              assign model = candidate_model
-              break
-            endif
-          endfor
-          if model == blank
-            continue
-          endif
-          assign gift = all_products[model[3]]
-          assign receiver_size = model[1] | append: '″'
-          assign mount_name = model[2] | append: ' Mount'
-          assign sku_prefix = 'PP3PL30'
-          if model_code == '001' or model_code == '002'
-            assign sku_prefix = 'TC09TY'
-          endif
-          assign mount_sku = model_code | prepend: sku_prefix
-        -%}
-        {%- if gift != blank -%}
-          {%- assign mount_variant = gift.variants | where: 'sku', mount_sku | first -%}
-          {%- assign ball_sizes = gift.metafields.custom.ball_size.value -%}
-          <article class="tyt-gifts__card" data-tyt-fit="{{ model[1] | escape }}">
-            {%- if gift.featured_image -%}
-              {{ gift.featured_image | image_url: width: 720 | image_tag: class: 'tyt-gifts__product-image', widths: '180, 320, 480, 720', sizes: '(min-width: 1200px) 560px, 48vw', loading: 'lazy' }}
-            {%- endif -%}
-            <div class="tyt-gifts__card-body">
-              <p class="tyt-gifts__receiver tyt-fit-badge">{{ receiver_size }} Receiver</p>
-              <h3>{{ mount_name | escape }}</h3>
-              <dl class="tyt-gifts__specs">
-                <div><dt>Towing Capacity</dt><dd>{{ gift.metafields.custom.towing_capacity.value | default: '—' | escape }}</dd></div>
-                <div><dt>Drop / Rise</dt><dd>{{ gift.metafields.custom.drop_rise.value | default: '—' | escape }}</dd></div>
-                <div><dt>Ball Sizes</dt><dd>{% for size in ball_sizes %}{{ size.label.value | escape }}{% unless forloop.last %}, {% endunless %}{% else %}—{% endfor %}</dd></div>
-              </dl>
-              {%- if mount_variant != blank -%}
-                <p class="tyt-gifts__price"><strong>{{ mount_variant.price | money }}</strong> <span>Mount only</span></p>
-              {%- endif -%}
-              {%- if model_code == '049' or model_code == '050' -%}
-                {% render 'tyt-gold-stock-meter', product: gift, product_key: mount_sku %}
-              {%- endif -%}
-              <div class="tyt-gifts__actions">
-                {%- if mount_variant.available -%}
-                  <form method="post" action="{{ routes.cart_add_url }}">
-                    <input type="hidden" name="id" value="{{ mount_variant.id }}">
-                    <input type="hidden" name="quantity" value="1">
-                    <input type="hidden" name="return_to" value="/checkout">
-                    <button type="submit" class="tyt-gifts__button tyt-gifts__button--checkout" aria-label="Check out with {{ receiver_size }} {{ mount_name | escape }}">
-                      Check Out <span aria-hidden="true">→</span>
-                    </button>
-                  </form>
+  <div class="tyt-gifts__selection">
+    {%- for gift_group in gift_groups -%}
+      {%- assign featured_gifts = forloop.first -%}
+      {%- assign gift_models = gift_group | split: ',' -%}
+      <section class="tyt-gifts__group" aria-labelledby="GiftGroup-{{ section.id }}-{{ forloop.index }}">
+        <div class="tyt-gifts__fit">
+          <h2 id="GiftGroup-{{ section.id }}-{{ forloop.index }}">{% if featured_gifts %}Gold Dual-Ball Mounts{% else %}More Towing Gift Ideas{% endif %}</h2>
+          {%- if featured_gifts -%}
+            <p>Save $20 on either gold model with code <strong>1225</strong>. Limited quantities available.</p>
+          {%- endif -%}
+        </div>
+        <div class="tyt-gifts__products">
+          {%- for model_code in gift_models -%}
+            {%- liquid
+              assign model = nil
+              for model_row in mount_models
+                assign candidate_model = model_row | strip | split: '|'
+                if candidate_model[0] == model_code
+                  assign model = candidate_model
+                  break
+                endif
+              endfor
+              if model == blank
+                continue
+              endif
+              assign gift = all_products[model[3]]
+              assign receiver_size = model[1] | append: '″'
+              assign mount_name = model[2] | append: ' Mount'
+              assign sku_prefix = 'PP3PL30'
+              if model_code == '001' or model_code == '002'
+                assign sku_prefix = 'TC09TY'
+              endif
+              assign mount_sku = model_code | prepend: sku_prefix
+            -%}
+            {%- if gift != blank -%}
+              {%- assign mount_variant = gift.variants | where: 'sku', mount_sku | first -%}
+              {%- assign ball_sizes = gift.metafields.custom.ball_size.value -%}
+              <article class="tyt-gifts__card" data-tyt-fit="{{ model[1] | escape }}">
+                {%- if gift.featured_image -%}
+                  {{ gift.featured_image | image_url: width: 720 | image_tag: class: 'tyt-gifts__product-image', widths: '180, 320, 480, 720', sizes: '(min-width: 1200px) 560px, 48vw', loading: 'lazy' }}
                 {%- endif -%}
-                <a class="tyt-gifts__button tyt-gifts__button--details" href="{{ gift.url }}" aria-label="View {{ receiver_size }} {{ mount_name | escape }} details">View Details</a>
-              </div>
-            </div>
-          </article>
-        {%- endif -%}
-      {%- endfor -%}
-    </div>
+                <div class="tyt-gifts__card-body">
+                  <p class="tyt-gifts__receiver tyt-fit-badge">{{ receiver_size }} Receiver</p>
+                  <h3>{{ mount_name | escape }}</h3>
+                  <dl class="tyt-gifts__specs">
+                    <div><dt>Towing Capacity</dt><dd>{{ gift.metafields.custom.towing_capacity.value | default: '—' | escape }}</dd></div>
+                    <div><dt>Drop / Rise</dt><dd>{{ gift.metafields.custom.drop_rise.value | default: '—' | escape }}</dd></div>
+                    <div><dt>Ball Sizes</dt><dd>{% for size in ball_sizes %}{{ size.label.value | escape }}{% unless forloop.last %}, {% endunless %}{% else %}—{% endfor %}</dd></div>
+                  </dl>
+                  {%- if mount_variant != blank -%}
+                    <p class="tyt-gifts__price"><strong>{{ mount_variant.price | money }}</strong> <span>Mount only</span></p>
+                  {%- endif -%}
+                  {%- if featured_gifts -%}
+                    {% render 'tyt-gold-stock-meter', product: gift, product_key: mount_sku %}
+                  {%- endif -%}
+                  <div class="tyt-gifts__actions">
+                    <a class="tyt-gifts__button tyt-gifts__button--details" href="{{ gift.url }}"{% unless featured_gifts %} aria-label="View {{ receiver_size }} {{ mount_name | escape }} details"{% endunless %}>
+                      {%- if featured_gifts -%}View {{ receiver_size }} Gold Hitch{%- else -%}View Details{%- endif -%}
+                    </a>
+                    {%- if mount_variant.available -%}
+                      <form method="post" action="{{ routes.cart_add_url }}">
+                        <input type="hidden" name="id" value="{{ mount_variant.id }}">
+                        <input type="hidden" name="quantity" value="1">
+                        <input type="hidden" name="return_to" value="/checkout">
+                        <button type="submit" class="tyt-gifts__button tyt-gifts__button--checkout" aria-label="Check out with {{ receiver_size }} {{ mount_name | escape }}">
+                          Check Out <span aria-hidden="true">→</span>
+                        </button>
+                      </form>
+                    {%- endif -%}
+                  </div>
+                </div>
+              </article>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </section>
+    {%- endfor -%}
   </div>
 </div>
 {% schema %}
