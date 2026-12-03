@@ -84,7 +84,8 @@ if (!customElements.get('tyt-card-variants')) {
         }
       });
       picker.addEventListener('focusout', (event) => {
-        if (!picker.contains(event.relatedTarget)) picker.open = false;
+        // Some browsers do not focus a tapped button before firing its click.
+        if (event.relatedTarget && !picker.contains(event.relatedTarget)) picker.open = false;
       });
       select.addEventListener('change', update);
       picker.append(summary, choices);
@@ -92,6 +93,12 @@ if (!customElements.get('tyt-card-variants')) {
       this.picker = picker;
       select.hidden = true;
       update();
+    }
+  });
+
+  document.addEventListener('pointerdown', (event) => {
+    for (const picker of document.querySelectorAll('.tyt-card-variants__picker[open]')) {
+      if (!picker.contains(event.target)) picker.open = false;
     }
   });
 }
