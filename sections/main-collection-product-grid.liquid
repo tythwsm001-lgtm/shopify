@@ -42,6 +42,7 @@
 
 {% if tyt_ball_mount_layout %}
   {{ 'tyt-ball-mount-card.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'tyt-ball-mount-card.js' | asset_url }}" defer="defer"></script>
 {% endif %}
 
 {% if tyt_image_shape == 'blob' %}
@@ -87,11 +88,37 @@
   data-collection-id="{{ collection.id }}"
 >
   <div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
-    {% if tyt_ball_mount_layout %}
+    {% if collection.handle == 'ball-mounts' %}
+      {%- liquid
+        assign receiver_filter = collection.filters | where: 'param_name', 'filter.p.m.custom.receiver_size' | first
+        assign selected_receiver_size = nil
+        if receiver_filter.active_values.size == 1
+          assign receiver_value = receiver_filter.active_values | first
+          assign selected_receiver_size = receiver_value.label | strip | remove: '"' | remove: '″' | remove: '”' | replace: '2-1/2', '2.5'
+        endif
+      -%}
+      <header class="page-width tyt-mount-header" data-collection-receiver="{{ selected_receiver_size | escape }}">
+        <div class="tyt-mount-header__panel">
+          <div>
+            <h1>{{ collection.title | escape }}</h1>
+            <p>Measure the inside width of your receiver opening to find the right fit.</p>
+          </div>
+          {% render 'tyt-ball-mount-compare-link', link_class: 'tyt-mount-header__compare', compare_collection: collection, compare_receiver_size: selected_receiver_size %}
+          <div class="tyt-mount-header__stripe" aria-hidden="true">
+            <span data-tyt-fit="2"></span>
+            <span data-tyt-fit="2.5"></span>
+          </div>
+        </div>
+      </header>
+    {% elsif tyt_ball_mount_layout %}
       <header class="page-width" style="padding-bottom: 2rem;">
         <h1 class="h2" style="margin: 0;">{{ collection.title | escape }}</h1>
       </header>
     {% endif %}
+
+    {%- if collection.handle == 'ball-mounts' and tyt_enable_filtering and request.design_mode == false -%}
+      {%- render 'tyt-receiver-picker', collection: collection, section_id: section.id -%}
+    {%- endif -%}
 
     {% paginate collection.products by tyt_products_per_page %}
 
@@ -178,6 +205,8 @@
             aria-labelledby="verticalTitle"
             class="
               facets-wrapper
+              {% if tyt_ball_mount_layout %} facets-wrapper--ball-mount{% endif %}
+              {% if collection.handle == 'ball-mounts' %} facets-wrapper--mount-intro{% endif %}
               {% unless tyt_enable_filtering %}
                 facets-wrapper--no-filters
               {% endunless %}
@@ -208,11 +237,6 @@
           {% endif %}
         >
 
-          {%- if collection.handle == 'ball-mounts' -%}
-            <div class="page-width">
-              <p>{% render 'tyt-ball-mount-compare-link' %}</p>
-            </div>
-          {%- endif -%}
           {% if collection.products.size == 0 %}
 
             <div
@@ -299,6 +323,7 @@
                       quick_add: tyt_quick_add,
                       section_id: section.id,
                       horizontal_class: tyt_horizontal_cards,
+                      collection_checkout: tyt_ball_mount_layout,
                       product_view_context: 'collection'
                     %}
 

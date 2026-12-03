@@ -16,47 +16,60 @@
   assign holiday_banner = 'https://cdn.shopify.com/s/files/1/0268/5442/4762/files/14668857e390a503b6afa2bcff4fa77a_ca984b72-0b43-4a15-8dad-bb4de5685f3b.jpg?v=1796090871'
 -%}
 <div class="tyt-gifts" style="--gift-frame-image: url('{{ 'tyt-christmas-pine-frame.png' | asset_url }}');">
-  <div class="tyt-gifts__hero">
-    <div class="tyt-gifts__intro">
-      <h1>Christmas Gifts for Truck Owners</h1>
-      <div class="tyt-gifts__offer">
-        <p><strong>Save $20</strong> on eligible Gold Dual-Ball Mounts.</p>
-        <p>Choose the receiver size that fits their truck.</p>
-        <small>Use code <b>1225</b> at checkout.</small>
-      </div>
-      <div class="tyt-gifts__size-links">
-        {%- if gold_two != blank -%}
-          <a class="tyt-gifts__shop" data-tyt-fit="2" href="{{ gold_two.url }}">Shop 2″ Receiver</a>
-        {%- endif -%}
-        {%- if gold_two_half != blank -%}
-          <a class="tyt-gifts__shop" data-tyt-fit="2.5" href="{{ gold_two_half.url }}">Shop 2.5″ Receiver</a>
-        {%- endif -%}
-      </div>
-      <details class="tyt-gifts__measure">
-        <summary>Not sure? How to measure</summary>
-        <div class="tyt-gifts__measure-content">
-          <div class="tyt-gifts__diagram" aria-hidden="true">
-            <span class="tyt-gifts__receiver-opening"><span></span></span>
-            <span>Inside width</span>
-          </div>
-          <p>At the rear of the truck, measure across the <strong>inside edges of the square receiver opening</strong>. Confirm its inside height matches too. The hitch ball diameter is a separate measurement.</p>
-        </div>
-      </details>
+  <div class="tyt-gifts__stage">
+    <div class="tyt-gifts__lights" aria-hidden="true">
+      {%- for bulb in (1..9) -%}<span></span>{%- endfor -%}
     </div>
-    <div class="tyt-gifts__visual">
-      {%- if gift_image != blank -%}
-        {{ gift_image | image_url: width: 1670 | image_tag: widths: '480, 840, 1200, 1670', sizes: '(min-width: 1120px) 550px, (min-width: 750px) 50vw, 92vw', fetchpriority: 'high', alt: '' }}
-      {%- else -%}
-        <img src="{{ holiday_banner | escape }}" srcset="{{ holiday_banner | escape }}&amp;width=480 480w, {{ holiday_banner | escape }}&amp;width=840 840w, {{ holiday_banner | escape }} 1254w" sizes="(min-width: 1120px) 550px, (min-width: 750px) 50vw, 92vw" width="1254" height="1254" fetchpriority="high" alt="TYT gold dual-ball mount holiday sale">
-      {%- endif -%}
+    <div class="tyt-gifts__snow" aria-hidden="true">
+      {%- for flake in (1..9) -%}<span>❄</span>{%- endfor -%}
+    </div>
+    <div class="tyt-gifts__hero">
+      <div class="tyt-gifts__intro">
+        <h1>Christmas Gifts for Truck Owners</h1>
+        <div class="tyt-gifts__offer">
+          <p><strong>Save $20</strong> on eligible Gold Dual-Ball Mounts.</p>
+          <p>Choose the receiver size that fits their truck.</p>
+          <p class="tyt-gifts__code">Use code <b>1225</b> at checkout</p>
+        </div>
+        <div class="tyt-gifts__size-links">
+          {%- if gold_two != blank -%}
+            <a class="tyt-gifts__shop" data-tyt-fit="2" href="{{ gold_two.url }}">Shop 2″ Receiver</a>
+          {%- endif -%}
+          {%- if gold_two_half != blank -%}
+            <a class="tyt-gifts__shop" data-tyt-fit="2.5" href="{{ gold_two_half.url }}">Shop 2.5″ Receiver</a>
+          {%- endif -%}
+        </div>
+        <details class="tyt-gifts__measure">
+          <summary>Not sure? How to measure</summary>
+          <div class="tyt-gifts__measure-content">
+            <div class="tyt-gifts__diagram" aria-hidden="true">
+              <span class="tyt-gifts__receiver-opening"><span></span></span>
+              <span>Inside width</span>
+            </div>
+            <p>At the rear of the truck, measure across the <strong>inside edges of the square receiver opening</strong>. Confirm its inside height matches too. The hitch ball diameter is a separate measurement.</p>
+          </div>
+        </details>
+      </div>
+      <div class="tyt-gifts__visual">
+        {%- if gift_image != blank -%}
+          {{ gift_image | image_url: width: 1670 | image_tag: widths: '480, 840, 1200, 1670', sizes: '(min-width: 1120px) 550px, (min-width: 750px) 50vw, 92vw', fetchpriority: 'high', alt: '' }}
+        {%- else -%}
+          <img src="{{ holiday_banner | escape }}" srcset="{{ holiday_banner | escape }}&amp;width=480 480w, {{ holiday_banner | escape }}&amp;width=840 840w, {{ holiday_banner | escape }} 1254w" sizes="(min-width: 1120px) 550px, (min-width: 750px) 50vw, 92vw" width="1254" height="1254" fetchpriority="high" alt="TYT gold dual-ball mount holiday sale">
+        {%- endif -%}
+      </div>
     </div>
   </div>
+
+  <nav class="tyt-gifts__sections" aria-label="Christmas gift sections">
+    <a href="#GoldGifts-{{ section.id }}">Gold Hitch Offer <span aria-hidden="true">↓</span></a>
+    <a href="#MoreGifts-{{ section.id }}">More Gift Ideas <span aria-hidden="true">↓</span></a>
+  </nav>
 
   <div class="tyt-gifts__selection">
     {%- for gift_group in gift_groups -%}
       {%- assign featured_gifts = forloop.first -%}
       {%- assign gift_models = gift_group | split: ',' -%}
-      <section class="tyt-gifts__group" aria-labelledby="GiftGroup-{{ section.id }}-{{ forloop.index }}">
+      <section id="{% if featured_gifts %}GoldGifts{% else %}MoreGifts{% endif %}-{{ section.id }}" class="tyt-gifts__group{% if featured_gifts %} tyt-gifts__group--featured{% endif %}" aria-labelledby="GiftGroup-{{ section.id }}-{{ forloop.index }}">
         <div class="tyt-gifts__fit">
           <h2 id="GiftGroup-{{ section.id }}-{{ forloop.index }}">{% if featured_gifts %}Gold Dual-Ball Mounts{% else %}More Towing Gift Ideas{% endif %}</h2>
           {%- if featured_gifts -%}

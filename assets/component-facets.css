@@ -1620,13 +1620,10 @@ input.mobile-facets__checkbox {
     padding: 8px 0;
   }
 
-  /* Active filter tags */
-
+  /* The inline filter form already renders the active tags on mobile. */
   .facets-container:is([data-collection-handle*="ball-mount"], [data-ball-mount-layout="true"])
   .active-facets-mobile {
-    display: flex;
-    flex-wrap: wrap;
-    margin: 8px 0;
+    display: none;
   }
 
 }

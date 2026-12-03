@@ -1,0 +1,47 @@
+{%- assign single_unit_variant = nil -%}
+{%- capture checkout_options -%}
+  {%- for variant in product.variants -%}
+    {%- if variant.available and variant.quantity_rule.min == 1 and variant.quantity_rule.increment == 1 -%}
+      {%- assign single_unit_variant = variant -%}
+      {%- capture label -%}
+        {%- if product.options.size == 1 and receiver_size == '2' or product.options.size == 1 and receiver_size == '2.5' -%}
+          {%- render 'tyt-product-option-label', value: variant.option1 -%}
+        {%- else -%}
+          {{- variant.title | escape -}}
+        {%- endif -%}
+      {%- endcapture -%}
+      {%- assign variant_image = variant.featured_image -%}
+      <option
+        value="{{ variant.id }}"
+        data-label="{{ label }}"
+        data-price="{{ variant.price | money | escape }}"
+        {% if variant.compare_at_price > variant.price %}
+          data-compare-price="{{ variant.compare_at_price | money | escape }}"
+        {% endif %}
+        {% if variant_image %}
+          data-image="{{ variant_image | image_url: width: 640 | escape }}"
+          data-image-small="{{ variant_image | image_url: width: 320 | escape }}"
+          data-image-alt="{{ variant_image.alt | default: product.title | escape }}"
+        {% endif %}
+      >{{ label }}</option>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if single_unit_variant != blank -%}
+  <form class="tyt-card-checkout" method="post" action="{{ routes.cart_add_url }}">
+    {%- if product.has_only_default_variant -%}
+      <input type="hidden" name="id" value="{{ single_unit_variant.id }}">
+    {%- else -%}
+      <tyt-card-variants>
+        <label class="visually-hidden" for="{{ form_id }}-variant">Choose an option for {{ product.title | escape }}</label>
+        <select id="{{ form_id }}-variant" name="id" required>
+          <option value="" selected disabled>Choose an option</option>
+          {{ checkout_options }}
+        </select>
+      </tyt-card-variants>
+    {%- endif -%}
+    <input type="hidden" name="quantity" value="1">
+    <input type="hidden" name="return_to" value="/checkout">
+    <button type="submit" aria-label="Check out with {{ product.title | escape }}">Check Out <span aria-hidden="true">→</span></button>
+  </form>
+{%- endif -%}

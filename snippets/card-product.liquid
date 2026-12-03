@@ -52,7 +52,8 @@
   <product-component
     view-event-payload="{{ card_product | standard_event_data: 'view', context: product_view_context | escape }}"
   >
-    <div class="card-wrapper product-card-wrapper underline-links-hover{% if horizontal_class %} tyt-ball-mount-card{% endif %}">
+    {%- capture card_receiver_key -%}{%- render 'tyt-deal-receiver-size', product: card_product -%}{%- endcapture -%}
+    <div class="card-wrapper product-card-wrapper underline-links-hover{% if horizontal_class %} tyt-ball-mount-card{% endif %}"{% if collection_checkout %} data-tyt-fit="{{ card_receiver_key | escape }}"{% endif %}>
       <div
         class="
           card card--{{ settings.card_style }}
@@ -61,7 +62,7 @@
           {% if image_shape and image_shape != 'default' %} card--shape{% endif %}
           {% if extend_height %} card--extend-height{% endif %}
           {% if display_featured_media == nil and settings.card_style == 'card' %} ratio{% endif %}
-          {% if horizontal_class %} card--horizontal{% endif %}
+          {% if horizontal_class and collection_checkout != true %} card--horizontal{% endif %}
         "
         style="--ratio-percent: {{ 1 | divided_by: ratio | times: 100 }}%;"
       >
@@ -284,7 +285,6 @@
                 assign towing_capacity = card_product.metafields.custom.towing_capacity.value
                 assign drop_rise = card_product.metafields.custom.drop_rise.value
               %}
-              {%- capture card_receiver_key -%}{%- render 'tyt-deal-receiver-size', product: card_product -%}{%- endcapture -%}
               {% comment %}The colored receiver badge already shows these sizes; retain the row for other sizes.{% endcomment %}
               {% if card_receiver_key == '2' or card_receiver_key == '2.5' %}
                 {% assign receiver_size_list = nil %}
@@ -293,58 +293,63 @@
               {% if horizontal_class %}
                 {% if receiver_size_list != blank or ball_size_list != blank or towing_capacity != blank or drop_rise != blank %}
 
-                  <div class="tyt-card-specs">
+                  <dl class="tyt-card-specs">
 
                     {% if receiver_size_list != blank %}
                       <div class="tyt-card-specs__item">
-                        <span class="tyt-card-specs__label">Receiver Size:</span>
-                        <span class="tyt-card-specs__value">
+                        <dt class="tyt-card-specs__label">Receiver Size</dt>
+                        <dd class="tyt-card-specs__value">
                           {% for receiver_entry in receiver_size_list %}
                             {{ receiver_entry.label.value | escape }}{% unless forloop.last %}, {% endunless %}
                           {% endfor %}
-                        </span>
+                        </dd>
                       </div>
                     {% endif %}
 
                     {% if ball_size_list != blank %}
                       <div class="tyt-card-specs__item">
-                        <span class="tyt-card-specs__label">Ball Size:</span>
-                        <span class="tyt-card-specs__value">
+                        <dt class="tyt-card-specs__label">Ball Size</dt>
+                        <dd class="tyt-card-specs__value">
                           {% for ball_entry in ball_size_list %}
                             {{ ball_entry.label.value | escape }}{% unless forloop.last %}, {% endunless %}
                           {% endfor %}
-                        </span>
+                        </dd>
                       </div>
                     {% endif %}
 
                     {% if towing_capacity != blank %}
                       <div class="tyt-card-specs__item">
-                        <span class="tyt-card-specs__label">Towing Capacity:</span>
-                        <span class="tyt-card-specs__value">
+                        <dt class="tyt-card-specs__label">Towing Capacity</dt>
+                        <dd class="tyt-card-specs__value">
                           {{ towing_capacity | escape }}
-                        </span>
+                        </dd>
                       </div>
                     {% endif %}
 
                     {% if drop_rise != blank %}
                       <div class="tyt-card-specs__item">
-                        <span class="tyt-card-specs__label">Drop / Rise:</span>
-                        <span class="tyt-card-specs__value">
+                        <dt class="tyt-card-specs__label">Drop / Rise</dt>
+                        <dd class="tyt-card-specs__value">
                           {{ drop_rise | escape }}
-                        </span>
+                        </dd>
                       </div>
                     {% endif %}
 
-                  </div>
+                  </dl>
 
                 {% endif %}
               {% endif %}
 
-              {% render 'price',
-                product: card_product,
-                price_class: '',
-                show_compare_at_price: true
-              %}
+              {%- if collection_checkout and quick_add != 'bulk' and card_product.has_only_default_variant == false -%}
+                <div class="tyt-card-price">
+                  <div data-card-base-price>
+                    {% render 'price', product: card_product, show_compare_at_price: true %}
+                  </div>
+                  <div class="tyt-card-price__selected" data-card-variant-price hidden aria-live="polite"></div>
+                </div>
+              {%- else -%}
+                {% render 'price', product: card_product, show_compare_at_price: true %}
+              {%- endif -%}
 
               {%- if card_product.quantity_price_breaks_configured? -%}
 
@@ -481,7 +486,14 @@
 
           {% assign product_form_id = 'quick-add-' | append: section_id | append: card_product.id %}
 
-          {% if quick_add == 'standard' %}
+          {%- capture card_checkout -%}
+            {%- if collection_checkout and quick_add != 'bulk' -%}
+              {%- render 'tyt-ball-mount-card-checkout', product: card_product, form_id: product_form_id, receiver_size: card_receiver_key -%}
+            {%- endif -%}
+          {%- endcapture -%}
+          {% if card_checkout != blank %}
+            {{ card_checkout }}
+          {% elsif quick_add == 'standard' %}
 
             <div class="quick-add no-js-hidden">
 

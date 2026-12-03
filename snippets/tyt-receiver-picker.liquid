@@ -1,0 +1,37 @@
+{%- assign receiver_filter = collection.filters | where: 'param_name', 'filter.p.m.custom.receiver_size' | first -%}
+{%- if receiver_filter != blank and receiver_filter.active_values.size == 0 -%}
+  {%- capture receiver_links -%}
+    {%- for value in receiver_filter.values -%}
+      {%- assign size = value.label | strip | remove: '"' | remove: '″' | remove: '”' | replace: '2-1/2', '2.5' -%}
+      {%- if value.count > 0 -%}
+        {%- if size == '2' or size == '2.5' -%}
+          <a class="tyt-receiver-picker__size" data-tyt-fit="{{ size }}" href="{{ value.url_to_add | escape }}">
+            <strong>{{ size }}″</strong>
+            <span>Receiver</span>
+          </a>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if receiver_links != blank -%}
+    <dialog
+      id="ReceiverPicker-{{ section_id }}"
+      class="tyt-receiver-picker"
+      aria-labelledby="ReceiverPickerTitle-{{ section_id }}"
+      aria-describedby="ReceiverPickerHint-{{ section_id }}"
+    >
+      <h2 id="ReceiverPickerTitle-{{ section_id }}">Choose your receiver size</h2>
+      <p id="ReceiverPickerHint-{{ section_id }}">Measure the inside width of the square opening at the rear of your vehicle.</p>
+      <div class="tyt-receiver-picker__sizes">{{ receiver_links }}</div>
+      <form method="dialog">
+        <button class="tyt-receiver-picker__dismiss" type="submit">Browse without choosing</button>
+      </form>
+    </dialog>
+    <script>
+      (() => {
+        const picker = document.getElementById({{ section_id | prepend: 'ReceiverPicker-' | json }});
+        if (picker && typeof picker.showModal === 'function') picker.showModal();
+      })();
+    </script>
+  {%- endif -%}
+{%- endif -%}

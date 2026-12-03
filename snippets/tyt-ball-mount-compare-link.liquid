@@ -18,10 +18,17 @@
         break
       endif
     endfor
+  elsif compare_collection != blank
+    case compare_receiver_size
+      when '2'
+        assign compare_url = compare_url | append: '#receiver-two'
+      when '2.5'
+        assign compare_url = compare_url | append: '#receiver-two-half'
+    endcase
   endif
 -%}
 {%- if compare_product == blank or matched_model -%}
-  <a class="{{ link_class | default: 'link underlined-link' }}" href="{{ compare_url }}">
+  <a class="{{ link_class | default: 'link underlined-link' }}" href="{{ compare_url }}"{% if compare_collection != blank %} data-collection-compare-link{% endif %}>
     {{- label | default: 'Compare Ball Mounts' | escape }} <span aria-hidden="true">→</span>
   </a>
 {%- endif -%}

@@ -266,6 +266,15 @@ class FacetFiltersForm extends HTMLElement {
   }
 
   static renderAdditionalElements(html) {
+    const receiverHeader = document.querySelector('[data-collection-receiver]');
+    const updatedReceiverHeader = html.querySelector('[data-collection-receiver]');
+    if (receiverHeader && updatedReceiverHeader) {
+      receiverHeader.dataset.collectionReceiver = updatedReceiverHeader.dataset.collectionReceiver;
+    }
+    const compareLink = document.querySelector('[data-collection-compare-link]');
+    const updatedCompareLink = html.querySelector('[data-collection-compare-link]');
+    if (compareLink && updatedCompareLink) compareLink.href = updatedCompareLink.getAttribute('href');
+
     const mobileElementSelectors = ['.mobile-facets__open', '.mobile-facets__count', '.sorting'];
 
     mobileElementSelectors.forEach((selector) => {

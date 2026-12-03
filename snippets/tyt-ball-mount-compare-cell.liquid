@@ -1,0 +1,49 @@
+{%- liquid
+  assign mount_variant = nil
+  if mount.variants.size == 1
+    assign mount_variant = mount.variants.first
+  elsif model_code != blank
+    assign sku_prefix = 'PP3PL30'
+    if model_code == '001' or model_code == '002'
+      assign sku_prefix = 'TC09TY'
+    endif
+    assign base_sku = model_code | prepend: sku_prefix
+    assign mount_variant = mount.variants | where: 'sku', base_sku | first
+  endif
+-%}
+{%- case key -%}
+  {%- when 'model' -%}
+    {%- if mount.featured_image -%}
+      {{ mount.featured_image | image_url: width: 320 | image_tag: widths: '160, 240, 320', sizes: '160px', loading: 'lazy', alt: '' }}
+    {%- endif -%}
+    <span>{{ model_name | default: mount.title | escape }}</span>
+  {%- when 'receiver_size' -%}
+    {{ receiver_size }}″
+  {%- when 'ball_size' -%}
+    {%- for ball in mount.metafields.custom.ball_size.value -%}
+      {{ ball.label.value | escape }}{% unless forloop.last %}, {% endunless %}
+    {%- else -%}—{%- endfor -%}
+  {%- when 'price' -%}
+    {%- if mount_variant != blank -%}
+      {{ mount_variant.price | money }}
+    {%- elsif mount != blank -%}
+      {% if mount.price_varies %}From {% endif %}{{ mount.price_min | money }}
+    {%- else -%}—{%- endif -%}
+  {%- when 'details' -%}
+    {%- if mount != blank -%}
+      <div class="tyt-compare__actions">
+        {%- if mount_variant.available and mount_variant.quantity_rule.min == 1 and mount_variant.quantity_rule.increment == 1 -%}
+          <form method="post" action="{{ routes.cart_add_url }}">
+            <input type="hidden" name="id" value="{{ mount_variant.id }}">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="return_to" value="/checkout">
+            <button type="submit" class="tyt-compare__checkout" aria-label="Check out with {{ mount.title | escape }}">Check Out</button>
+            <small>Mount only</small>
+          </form>
+        {%- endif -%}
+        <a href="{{ mount.url }}" aria-label="View {{ mount.title | escape }} details">View Details</a>
+      </div>
+    {%- else -%}—{%- endif -%}
+  {%- else -%}
+    {{ mount.metafields.custom[key].value | default: '—' | escape }}
+{%- endcase -%}
