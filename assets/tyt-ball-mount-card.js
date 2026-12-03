@@ -102,3 +102,23 @@ if (!customElements.get('tyt-card-variants')) {
     }
   });
 }
+
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  document.addEventListener('pointerover', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    const card = event.target.closest('.tyt-ball-mount-card');
+    const template = card?.querySelector('template[data-tyt-hover-image]');
+    const media = template?.previousElementSibling;
+    if (!media || media.classList.contains('tyt-card-variant-image') || template.dataset.loading) return;
+
+    const secondaryImage = document.importNode(template.content.querySelector('img'), true);
+    template.dataset.loading = 'true';
+    secondaryImage.loading = 'eager';
+    secondaryImage.decode().then(() => {
+      media.append(secondaryImage);
+      template.remove();
+    }).catch(() => {
+      template.remove();
+    });
+  });
+}

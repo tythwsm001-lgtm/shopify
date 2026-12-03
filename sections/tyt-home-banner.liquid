@@ -28,7 +28,21 @@
             {%- if mobile_image != blank -%}
               <source media="(max-width: 749px)" srcset="{{ mobile_image | image_url: width: 750 }} 750w, {{ mobile_image | image_url: width: 1100 }} 1100w, {{ mobile_image | image_url: width: 1500 }} 1500w" sizes="100vw">
             {%- elsif block.settings.mobile_image_url != blank -%}
-              <source media="(max-width: 749px)" srcset="{{ block.settings.mobile_image_url | escape }}">
+              {%- assign mobile_url = block.settings.mobile_image_url -%}
+              {%- if mobile_url contains 'cdn.shopify.com/' and mobile_url contains '/files/' -%}
+                {%- unless mobile_url contains 'width=' -%}
+                  {%- assign mobile_url_parts = mobile_url | split: '?' -%}
+                  {%- assign mobile_srcset_base = mobile_url_parts | first -%}
+                  {%- assign mobile_size_candidates = '480,720,960,1080' | split: ',' -%}
+                  {%- capture mobile_srcset -%}
+                    {%- for width in mobile_size_candidates -%}
+                      {{- mobile_srcset_base | escape -}}?width={{ width }}{% if mobile_url_parts[1] != blank %}&{{ mobile_url_parts[1] | escape }}{% endif %} {{ width }}w{% unless forloop.last %}, {% endunless %}
+                    {%- endfor -%}
+                  {%- endcapture -%}
+                {%- endunless -%}
+              {%- endif -%}
+              <source media="(max-width: 749px)" srcset="{{ mobile_srcset | default: mobile_url | escape }}" sizes="100vw">
+              {%- assign mobile_srcset = nil -%}
             {%- elsif desktop_image == blank and block.settings.mobile_asset != blank -%}
               <source media="(max-width: 749px)" srcset="{{ block.settings.mobile_asset | asset_url }}">
             {%- endif -%}
@@ -48,6 +62,7 @@
             {%- else -%}
               <div class="tyt-banner__image-link">
             {%- endif -%}
+              {%- unless forloop.first -%}<template data-banner-image>{%- endunless -%}
               {%- if desktop_image != blank -%}
                 <picture>
                   {{ mobile_source }}
@@ -75,6 +90,7 @@
               {%- else -%}
                 {{ 'lifestyle-1' | placeholder_svg_tag: 'tyt-banner__placeholder' }}
               {%- endif -%}
+              {%- unless forloop.first -%}</template>{%- endunless -%}
             {%- if block.settings.link != blank -%}
               </a>
             {%- else -%}
@@ -164,6 +180,12 @@
     const delay = Number(root.dataset.interval) || 8000;
     function go(next) {
       index = (next + slides.length) % slides.length;
+      const template = slides[index].querySelector('template[data-banner-image]');
+      if (template) {
+        const image = template.content.querySelector('img');
+        if (image) image.loading = 'eager';
+        template.replaceWith(template.content);
+      }
       track.style.transform = `translateX(-${index * 100}%)`;
       slides.forEach((slide, i) => {
         if (i === index) { slide.removeAttribute('inert'); slide.setAttribute('aria-hidden', 'false'); }

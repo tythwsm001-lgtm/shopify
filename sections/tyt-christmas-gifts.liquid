@@ -54,7 +54,7 @@
         {%- if gift_image != blank -%}
           {{ gift_image | image_url: width: 1670 | image_tag: widths: '480, 840, 1200, 1670', sizes: '(min-width: 1120px) 550px, (min-width: 750px) 50vw, 92vw', fetchpriority: 'high', alt: '' }}
         {%- else -%}
-          <img src="{{ holiday_banner | escape }}" srcset="{{ holiday_banner | escape }}&amp;width=480 480w, {{ holiday_banner | escape }}&amp;width=840 840w, {{ holiday_banner | escape }} 1254w" sizes="(min-width: 1120px) 550px, (min-width: 750px) 50vw, 92vw" width="1254" height="1254" fetchpriority="high" alt="TYT gold dual-ball mount holiday sale">
+          <img src="{{ holiday_banner | escape }}&amp;width=840" srcset="{{ holiday_banner | escape }}&amp;width=480 480w, {{ holiday_banner | escape }}&amp;width=720 720w, {{ holiday_banner | escape }}&amp;width=840 840w, {{ holiday_banner | escape }}&amp;width=1080 1080w, {{ holiday_banner | escape }} 1254w" sizes="(min-width: 1120px) 550px, (min-width: 750px) 50vw, calc(100vw - 24px)" width="1254" height="1254" fetchpriority="high" alt="TYT gold dual-ball mount holiday sale">
         {%- endif -%}
       </div>
     </div>
@@ -104,7 +104,7 @@
               {%- assign ball_sizes = gift.metafields.custom.ball_size.value -%}
               <article class="tyt-gifts__card" data-tyt-fit="{{ model[1] | escape }}">
                 {%- if gift.featured_image -%}
-                  {{ gift.featured_image | image_url: width: 720 | image_tag: class: 'tyt-gifts__product-image', widths: '180, 320, 480, 720', sizes: '(min-width: 1200px) 560px, 48vw', loading: 'lazy' }}
+                  {{ gift.featured_image | image_url: width: 640 | image_tag: class: 'tyt-gifts__product-image', widths: '180, 320, 480, 640', sizes: '(min-width: 1120px) 520px, (min-width: 750px) 47vw, calc((100vw - 48px) / 2)', loading: 'lazy' }}
                 {%- endif -%}
                 <div class="tyt-gifts__card-body">
                   <p class="tyt-gifts__receiver tyt-fit-badge">{{ receiver_size }} Receiver</p>

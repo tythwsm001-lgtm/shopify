@@ -96,6 +96,7 @@
                   sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
                   alt="{{ display_featured_media.alt | default: card_product.title | escape }}"
                   class="motion-reduce"
+                  {% if collection_checkout and prioritize_image %}fetchpriority="high"{% endif %}
                   {% unless lazy_load == false %}
                     loading="lazy"
                   {% endunless %}
@@ -105,9 +106,9 @@
 
                 {% comment %}theme-check-enable ImgLazyLoading{% endcomment %}
 
-                {%- if display_secondary_media != null and show_secondary_image -%}
-
-                  <img
+                {%- capture secondary_card_image -%}
+                  {%- if display_secondary_media != null and show_secondary_image -%}
+                    <img
                     srcset="
                       {%- if display_secondary_media.width >= 165 -%}{{ display_secondary_media | image_url: width: 165 }} 165w,{%- endif -%}
                       {%- if display_secondary_media.width >= 360 -%}{{ display_secondary_media | image_url: width: 360 }} 360w,{%- endif -%}
@@ -124,11 +125,15 @@
                     loading="lazy"
                     width="{{ display_secondary_media.width }}"
                     height="{{ display_secondary_media.height }}"
-                  >
-
-                {%- endif -%}
+                    >
+                  {%- endif -%}
+                {%- endcapture -%}
+                {%- unless collection_checkout -%}{{ secondary_card_image }}{%- endunless -%}
 
               </div>
+              {%- if collection_checkout and secondary_card_image != blank -%}
+                <template data-tyt-hover-image>{{ secondary_card_image }}</template>
+              {%- endif -%}
             </div>
 
           {%- endif -%}
