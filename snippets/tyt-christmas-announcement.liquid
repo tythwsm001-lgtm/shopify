@@ -3,8 +3,8 @@
 <div class="tyt-christmas-announcement" role="region" aria-label="Store announcements">
   <div class="tyt-christmas-announcement__messages" aria-live="off">
     <div class="tyt-christmas-announcement__message tyt-christmas-announcement__message--shipping" data-announcement-item>
-      <span class="tyt-christmas-announcement__speed"><span aria-hidden="true">✦</span> As fast as next day</span>
-      <span class="tyt-christmas-announcement__locations">in California &amp; Florida</span>
+      <span class="tyt-christmas-announcement__speed"><span aria-hidden="true">✦</span> Delivery as fast as 1 business day</span>
+      <span class="tyt-christmas-announcement__locations">after dispatch to {% render 'tyt-fast-delivery-states' -%}</span>
     </div>
     {%- if christmas_page != blank and page.handle != 'christmas-gifts' -%}
       <a class="tyt-christmas-announcement__message" href="{{ christmas_page.url }}" data-announcement-item aria-hidden="true" inert>

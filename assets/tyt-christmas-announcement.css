@@ -42,7 +42,7 @@
   font-weight: 800;
   white-space: nowrap;
 }
-.tyt-christmas-announcement__locations { font-weight: 750; white-space: nowrap; }
+.tyt-christmas-announcement__locations { font-weight: 750; }
 .tyt-christmas-announcement__accent { color: var(--announcement-gold); }
 a.tyt-christmas-announcement__message:hover { text-decoration: underline; }
 .tyt-christmas-announcement__toggle {
