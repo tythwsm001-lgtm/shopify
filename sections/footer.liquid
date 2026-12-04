@@ -128,6 +128,13 @@
                             </a>
                           </li>
                         {%- endfor -%}
+                        {%- if block.settings.menu.handle == 'support' -%}
+                          <li>
+                            <a href="mailto:info@tyttowing.com" class="link link--text list-menu__item list-menu__item--link">
+                              info@tyttowing.com
+                            </a>
+                          </li>
+                        {%- endif -%}
                       </ul>
                     {%- endif -%}
                   {%- when 'brand_information' -%}

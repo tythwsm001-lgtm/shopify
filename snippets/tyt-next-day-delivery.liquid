@@ -1,0 +1,8 @@
+{%- assign next_day_skus = 'PP3PL30039,PP3PL30054,PP3PL30049,PP3PL30050,TC09TY001,TC09TY002' | split: ',' -%}
+{%- if next_day_skus contains variant.sku and variant.available -%}
+  {%- assign california_only_variant = product.variants | where: 'sku', 'PP3PL30049' | first -%}
+  <p class="tyt-product-delivery{% if compact %} tyt-product-delivery--compact{% endif %}">
+    <span class="tyt-product-delivery__icon" aria-hidden="true">{{ 'icon-truck.svg' | inline_asset_content }}</span>
+    <span><strong>Delivery as fast as next day</strong> in California{% if california_only_variant == blank %} &amp; Florida{% endif %}</span>
+  </p>
+{%- endif -%}

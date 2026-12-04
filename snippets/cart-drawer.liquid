@@ -158,6 +158,7 @@
                             <a href="{{ item.url }}" class="cart-item__name h4 break">
                               {{- item.product.title | escape -}}
                             </a>
+                            {% render 'tyt-next-day-delivery', product: item.product, variant: item.variant, compact: true %}
                             {% render 'tyt-receiver-badge', product: item.product %}
                             {%- assign cart_disclosure_modal_id = 'CartDisclosureModal-drawer-' | append: item.key | replace: ':', '-' -%}
                             {%- render 'cart-disclosure-indicator',

@@ -1,7 +1,62 @@
 {%- assign christmas_page = pages['christmas-gifts'] -%}
+{{ 'tyt-christmas-announcement.css' | asset_url | stylesheet_tag }}
+<div class="tyt-christmas-announcement" role="region" aria-label="Store announcements">
+  <div class="tyt-christmas-announcement__messages" aria-live="off">
+    <div class="tyt-christmas-announcement__message tyt-christmas-announcement__message--shipping" data-announcement-item>
+      <span class="tyt-christmas-announcement__speed"><span aria-hidden="true">✦</span> As fast as next day</span>
+      <span class="tyt-christmas-announcement__locations">in California &amp; Florida</span>
+    </div>
+    {%- if christmas_page != blank and page.handle != 'christmas-gifts' -%}
+      <a class="tyt-christmas-announcement__message" href="{{ christmas_page.url }}" data-announcement-item aria-hidden="true" inert>
+        <span class="tyt-christmas-announcement__accent" aria-hidden="true">✦</span>
+        <span>Christmas Gifts for Truck Owners</span>
+        <span class="tyt-christmas-announcement__accent" aria-hidden="true">→</span>
+      </a>
+    {%- endif -%}
+  </div>
+  {%- if christmas_page != blank and page.handle != 'christmas-gifts' -%}
+    <button class="tyt-christmas-announcement__toggle" type="button" aria-label="Pause announcements" hidden>
+      <span aria-hidden="true"></span>
+    </button>
+  {%- endif -%}
+</div>
 {%- if christmas_page != blank and page.handle != 'christmas-gifts' -%}
-  {{ 'tyt-christmas-announcement.css' | asset_url | stylesheet_tag }}
-  <a class="tyt-christmas-announcement" href="{{ christmas_page.url }}">
-    <span aria-hidden="true">✦</span> Christmas Gifts for Truck Owners <span aria-hidden="true">→</span>
-  </a>
+  <script>
+    (() => {
+      const bar = document.currentScript.previousElementSibling;
+      const messages = [...bar.querySelectorAll('[data-announcement-item]')];
+      const toggle = bar.querySelector('button');
+      const canHover = matchMedia('(hover: hover)');
+      let timer;
+      let activeIndex = 0;
+
+      function showNext() {
+        if (!bar.isConnected) {
+          clearInterval(timer);
+          return;
+        }
+        const active = messages[activeIndex];
+        if (active.contains(document.activeElement) || (canHover.matches && bar.matches(':hover'))) return;
+        active.setAttribute('aria-hidden', 'true');
+        active.setAttribute('inert', '');
+        active.classList.remove('tyt-christmas-announcement__message--enter');
+        activeIndex = (activeIndex + 1) % messages.length;
+        const next = messages[activeIndex];
+        next.removeAttribute('aria-hidden');
+        next.removeAttribute('inert');
+        next.classList.add('tyt-christmas-announcement__message--enter');
+      }
+
+      function setPlaying(playing) {
+        clearInterval(timer);
+        timer = playing ? setInterval(showNext, 5000) : undefined;
+        toggle.setAttribute('aria-label', playing ? 'Pause announcements' : 'Play announcements');
+        toggle.firstElementChild.textContent = playing ? 'Ⅱ' : '▶';
+      }
+
+      toggle.addEventListener('click', () => setPlaying(!timer));
+      toggle.hidden = false;
+      setPlaying(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+    })();
+  </script>
 {%- endif -%}

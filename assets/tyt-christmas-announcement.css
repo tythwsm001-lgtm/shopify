@@ -1,18 +1,66 @@
 .tyt-christmas-announcement {
+  --announcement-pine: #05291d;
+  --announcement-cream: #fff8ea;
+  --announcement-gold: #f2cc78;
+  --announcement-bright-pine: #0e4934;
+  position: relative;
+  display: grid;
+  min-height: 42px;
+  border-bottom: 1px solid #d2b47c;
+  background: var(--announcement-pine);
+  color: var(--announcement-cream);
+  font-size: clamp(12px, 1.4vw, 14px);
+  font-weight: 650;
+  line-height: 1.35;
+  text-align: center;
+}
+.tyt-christmas-announcement__messages { display: grid; }
+.tyt-christmas-announcement:has(button:not([hidden])) .tyt-christmas-announcement__messages { padding-inline: 34px; }
+.tyt-christmas-announcement__message {
   display: flex;
+  grid-area: 1 / 1;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 42px;
-  padding: 8px 12px;
-  border-bottom: 1px solid #d2b47c;
-  background: #05291d;
-  color: #fff8ea;
-  font-size: 13px;
-  font-weight: 700;
-  text-align: center;
+  gap: 6px;
+  padding: 7px 5px;
+  color: inherit;
   text-decoration: none;
 }
-.tyt-christmas-announcement span { color: #f2cc78; }
-.tyt-christmas-announcement:hover { text-decoration: underline; }
-.tyt-christmas-announcement:focus-visible { outline: 2px solid #f2cc78; outline-offset: -3px; }
+.tyt-christmas-announcement__message[aria-hidden='true'] { visibility: hidden; }
+.tyt-christmas-announcement:has(.tyt-christmas-announcement__message--shipping:not([aria-hidden])) {
+  background: linear-gradient(90deg, var(--announcement-pine), var(--announcement-bright-pine), var(--announcement-pine));
+}
+.tyt-christmas-announcement__message--shipping { flex-wrap: wrap; align-content: center; gap: 3px 9px; }
+.tyt-christmas-announcement__speed {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  background: var(--announcement-gold);
+  color: var(--announcement-pine);
+  font-weight: 800;
+  white-space: nowrap;
+}
+.tyt-christmas-announcement__locations { font-weight: 750; white-space: nowrap; }
+.tyt-christmas-announcement__accent { color: var(--announcement-gold); }
+a.tyt-christmas-announcement__message:hover { text-decoration: underline; }
+.tyt-christmas-announcement__toggle {
+  position: absolute;
+  inset: 0 4px 0 auto;
+  width: 30px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--announcement-gold);
+  font: inherit;
+  cursor: pointer;
+}
+.tyt-christmas-announcement :is(a, button):focus-visible { outline: 2px solid var(--announcement-gold); outline-offset: -3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .tyt-christmas-announcement__message--enter { animation: tyt-announcement-flip .34s ease-out both; }
+  @keyframes tyt-announcement-flip {
+    from { transform: perspective(280px) rotateX(-65deg); opacity: 0; }
+    to { transform: perspective(280px) rotateX(0); opacity: 1; }
+  }
+}

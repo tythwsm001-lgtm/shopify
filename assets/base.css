@@ -3635,3 +3635,36 @@ details-disclosure > details {
     transform: translateX(100%) scaleX(0);
   }
 }
+
+.tyt-product-delivery {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 10px 0 0;
+  color: rgb(var(--color-foreground));
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+.tyt-product-delivery strong {
+  font-weight: 800;
+}
+
+.tyt-product-delivery__icon {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  width: 1.2em;
+  height: 1.4em;
+}
+
+.tyt-product-delivery__icon svg {
+  width: 100%;
+  height: auto;
+  fill: currentColor;
+}
+
+.tyt-product-delivery--compact {
+  margin-top: 5px;
+  font-size: 1.3rem;
+}
