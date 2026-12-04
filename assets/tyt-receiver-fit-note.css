@@ -29,3 +29,11 @@
 
 .cart-notification-product { flex-wrap: wrap; }
 .cart-notification-product > .tyt-receiver-fit-note { flex-basis: 100%; }
+
+.tyt-receiver-fit-note__diagram {
+  display: block;
+  width: min(100%, 250px);
+  height: auto;
+  margin: 0 auto;
+  color: var(--receiver-note-accent);
+}

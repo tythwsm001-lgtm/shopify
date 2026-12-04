@@ -30,5 +30,22 @@
       <strong>Measure your receiver before ordering</strong>
     </div>
     <p>Measure the <b>inside width and height</b> of your receiver opening. Both must match the size listed for your ball mount.</p>
+    {%- if show_diagram -%}
+      <svg class="tyt-receiver-fit-note__diagram" viewBox="0 0 250 104" width="250" height="104" role="img" aria-label="Measure between the inside edges of the square receiver opening, first side to side, then top to bottom.">
+        <g fill="#d9dce0" stroke="#414a53" stroke-width="2">
+          <rect x="31" y="3" width="64" height="64" rx="7"/>
+          <rect x="155" y="3" width="64" height="64" rx="7"/>
+        </g>
+        <g fill="#fff" stroke="#414a53" stroke-width="2">
+          <rect x="38" y="10" width="50" height="50" rx="2"/>
+          <rect x="162" y="10" width="50" height="50" rx="2"/>
+        </g>
+        <path d="M40 35H86 M46 29L40 35L46 41 M80 29L86 35L80 41 M187 12V58 M181 18L187 12L193 18 M181 52L187 58L193 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <g fill="currentColor" font-size="14" font-weight="700" text-anchor="middle">
+          <text x="63" y="88">Inside width</text>
+          <text x="187" y="88">Inside height</text>
+        </g>
+      </svg>
+    {%- endif -%}
   </aside>
 {%- endif -%}

@@ -13,9 +13,6 @@
         </div>
       {%- endif -%}
       <div>
-        {%- if settings.show_vendor -%}
-          <p class="caption-with-letter-spacing light">{{ item.product.vendor }}</p>
-        {%- endif -%}
         <div class="cart-notification-product__title">
           <h3 class="cart-notification-product__name h4">
             {{- item.product.title | escape -}}
@@ -56,7 +53,7 @@
           <p class="product-option">{{ item.selling_plan_allocation.selling_plan.name }}</p>
         {%- endif -%}
       </div>
-      {% render 'tyt-receiver-fit-note', fit_items: cart.items %}
+      {% render 'tyt-receiver-fit-note', fit_items: cart.items, show_diagram: true %}
     </div>
   {%- endfor -%}
 {%- endif -%}
