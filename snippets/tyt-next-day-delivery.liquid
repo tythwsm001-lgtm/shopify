@@ -3,6 +3,6 @@
   {%- assign california_only_variant = product.variants | where: 'sku', 'PP3PL30049' | first -%}
   <p class="tyt-product-delivery{% if compact %} tyt-product-delivery--compact{% endif %}">
     <span class="tyt-product-delivery__icon" aria-hidden="true">{{ 'icon-truck.svg' | inline_asset_content }}</span>
-    <span><strong>Delivery in as little as 1 business day</strong> after dispatch to {% if california_only_variant != blank %}California{% else %}{% render 'tyt-fast-delivery-states' -%}{% endif %}.</span>
+    <span><strong>Delivery in as little as 1 business day</strong> after dispatch to {% if california_only_variant != blank %}California{% elsif variant.sku == 'PP3PL30054' %}California &amp; Arizona{% else %}{% render 'tyt-fast-delivery-states' -%}{% endif %}.</span>
   </p>
 {%- endif -%}
