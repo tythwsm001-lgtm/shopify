@@ -707,3 +707,6 @@
   #main-collection-filters.facets-wrapper--ball-mount .facets__list { gap: 0; }
   #main-collection-filters.facets-wrapper--ball-mount .facets__item:last-child { padding-bottom: 0; }
 }
+
+.tyt-subcollection-heading { padding-bottom: 2rem; }
+.tyt-subcollection-heading--compact { padding-block: 10px 4px; }

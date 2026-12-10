@@ -29,6 +29,9 @@
     assign tyt_show_rating = true
     assign tyt_quick_add = 'standard'
     assign tyt_enable_filtering = true
+    if collection.handle == 'tri-ball-hitches'
+      assign tyt_enable_filtering = false
+    endif
     assign tyt_filter_type = 'horizontal'
     assign tyt_enable_sorting = false
     assign tyt_padding_top = 0
@@ -111,7 +114,7 @@
         </div>
       </header>
     {% elsif tyt_ball_mount_layout %}
-      <header class="page-width" style="padding-bottom: 2rem;">
+      <header class="page-width tyt-subcollection-heading{% if collection.handle == 'tri-ball-hitches' %} tyt-subcollection-heading--compact{% endif %}">
         <h1 class="h2" style="margin: 0;">{{ collection.title | escape }}</h1>
       </header>
     {% endif %}

@@ -218,9 +218,9 @@
   .tyt-nav > .list-menu > li > header-menu > details > summary,
   .tyt-nav > .list-menu > .tyt-nav__item--deals > .tyt-nav__black-friday {
     justify-content: center;
-    gap: 5px;
-    min-height: 44px;
-    padding: 4px 2px;
+    gap: 4px;
+    min-height: 36px;
+    padding: 2px;
     font-size: 13px;
   }
   .tyt-nav > .list-menu > li > header-menu > details > summary .icon-caret {
