@@ -21,4 +21,27 @@ tyt-dual-ball-selector legend{font-size:15px;font-weight:700;color:var(--dual-in
 .tyt-dual-status{min-height:20px}
 tyt-dual-ball-selector[data-state=error] .tyt-dual-status{color:var(--dual-error)}
 @media(hover:hover){.tyt-dual-choices label:not(:has(input:disabled)):hover{border-color:var(--dual-accent);background:var(--dual-tint)}}
+.tyt-dual-choices--addons .tyt-dual-choices__featured:has(input:enabled:not(:checked)) {
+  position: relative;
+  border-color: var(--dual-error);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tyt-dual-choices--addons .tyt-dual-choices__featured:has(input:enabled:not(:checked))::after {
+    position: absolute;
+    inset: -1px;
+    border: 2px solid var(--dual-error);
+    border-radius: inherit;
+    pointer-events: none;
+    content: '';
+    animation: tyt-optional-addon-outline 1.6s ease-out 3;
+    opacity: 0;
+  }
+
+  @keyframes tyt-optional-addon-outline {
+    from { opacity: 0.7; transform: scale(1); }
+    to { opacity: 0; transform: scale(1.015, 1.16); }
+  }
+}
+
 @media(max-width:380px){.tyt-dual-choices label{font-size:14px;padding:10px 12px}}

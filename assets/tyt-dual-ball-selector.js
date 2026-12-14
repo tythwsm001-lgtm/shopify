@@ -29,7 +29,13 @@ if (!customElements.get('tyt-dual-ball-selector')) {
       this.hidden=false;
       this.root.classList.add('tyt-dual-ready');
     }
-    disconnectedCallback(){this.observer?.disconnect();clearTimeout(this.timer);this.removeEventListener('change',this.onChange);this.root?.removeEventListener('submit',this.guardPurchase,true);this.root?.classList.remove('tyt-dual-ready');}
+    disconnectedCallback() {
+      this.observer?.disconnect();
+      clearTimeout(this.timer);
+      this.removeEventListener('change', this.onChange);
+      this.root?.removeEventListener('submit', this.guardPurchase, true);
+      this.root?.classList.remove('tyt-dual-ready');
+    }
     selected(){try{return JSON.parse(this.root.querySelector('variant-selects [data-selected-variant]').textContent);}catch{return null;}}
     values(){return Object.fromEntries(['size','color','addon'].map(d=>[d,this.querySelector(`[data-dimension=${d}] input:checked`)?.value]));}
     matching(s){return this.variants.find(v=>v.size===s.size&&v.color===s.color&&v.addon===s.addon);}
@@ -56,7 +62,7 @@ if (!customElements.get('tyt-dual-ball-selector')) {
       const s = this.values();
       if (this.hasAttribute('data-awaiting-size')) {
         s.color = 'gold';
-        s.addon = 'straps';
+        s.addon = 'none';
       }
       let v=this.matching(s);
       this.wasReset=false;
