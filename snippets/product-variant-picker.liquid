@@ -113,4 +113,7 @@
       {{ product.selected_or_first_available_variant | json }}
     </script>
   </variant-selects>
+  {%- if product.id == 8357399789754 and product.options.size == 1 -%}
+    {% render 'tyt-dual-ball-selector', product: product, section: section %}
+  {%- endif -%}
 {%- endunless -%}

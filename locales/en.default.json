@@ -8,6 +8,23 @@
  * ------------------------------------------------------------
  */
 {
+  "tyt_selector": {
+    "size": "Receiver Size",
+    "choose_size": "Choose your receiver size to continue.",
+    "color": "Ball Colour",
+    "addon": "Add-on",
+    "gold": "Gold",
+    "black": "Black",
+    "none": "None",
+    "straps": "Ratchet Straps",
+    "rope": "Kinetic Rope",
+    "lock": "Trailer Coupler Lock",
+    "extender": "Hitch Extender",
+    "extender_note": "Hitch extender is not available for the 2.5″ receiver.",
+    "loading": "Updating selection…",
+    "error": "Selection could not be updated. Please refresh the page and try again.",
+    "reset": "This combination is unavailable. The add-on has been reset to None."
+  },
   "accessibility": {
     "skip_to_text": "Skip to content",
     "skip_to_product_info": "Skip to product information",

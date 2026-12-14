@@ -1,0 +1,27 @@
+{% doc %}
+  Displays size, color and add-on controls for the existing single-option 049 variants.
+  @param {product} product - The 049 product.
+  @param {object} section - Current product section.
+{% enddoc %}
+{{ 'tyt-dual-ball-selector.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'tyt-dual-ball-selector.js' | asset_url }}" defer="defer"></script>
+<tyt-dual-ball-selector hidden data-section="{{ section.id }}" data-loading="{{ 'tyt_selector.loading' | t | escape }}" data-error="{{ 'tyt_selector.error' | t | escape }}" data-reset="{{ 'tyt_selector.reset' | t | escape }}" data-choose-size="{{ 'tyt_selector.choose_size' | t | escape }}">
+  <script type="application/json" data-variants>{{ product.variants | json }}</script>
+  <fieldset data-dimension="size"><legend>1. {{ 'tyt_selector.size' | t }}</legend><div class="tyt-dual-choices">
+    <label><input type="radio" name="tyt-size-{{ section.id }}" value="2"><span>2″</span></label>
+    <label><input type="radio" name="tyt-size-{{ section.id }}" value="2.5"><span>2.5″</span></label>
+  </div></fieldset>
+  <fieldset data-dimension="color"><legend>2. {{ 'tyt_selector.color' | t }}</legend><div class="tyt-dual-choices">
+    <label><input type="radio" name="tyt-color-{{ section.id }}" value="gold"><span class="tyt-dual-swatch tyt-dual-swatch--gold"></span><span>{{ 'tyt_selector.gold' | t }}</span></label>
+    <label><input type="radio" name="tyt-color-{{ section.id }}" value="black"><span class="tyt-dual-swatch tyt-dual-swatch--black"></span><span>{{ 'tyt_selector.black' | t }}</span></label>
+  </div></fieldset>
+  <fieldset data-dimension="addon"><legend>3. {{ 'tyt_selector.addon' | t }}</legend><div class="tyt-dual-choices tyt-dual-choices--addons">
+    <label><input type="radio" name="tyt-addon-{{ section.id }}" value="straps"><span>{{ 'tyt_selector.straps' | t }}</span></label>
+    <label><input type="radio" name="tyt-addon-{{ section.id }}" value="rope"><span>{{ 'tyt_selector.rope' | t }}</span></label>
+    <label><input type="radio" name="tyt-addon-{{ section.id }}" value="lock"><span>{{ 'tyt_selector.lock' | t }}</span></label>
+    <label><input type="radio" name="tyt-addon-{{ section.id }}" value="extender"><span>{{ 'tyt_selector.extender' | t }}</span></label>
+    <label><input type="radio" name="tyt-addon-{{ section.id }}" value="none"><span>{{ 'tyt_selector.none' | t }}</span></label>
+  </div></fieldset>
+  <p class="tyt-dual-note" data-extender-note hidden>{{ 'tyt_selector.extender_note' | t }}</p>
+  <p class="tyt-dual-status" role="status" aria-live="polite"></p>
+</tyt-dual-ball-selector>
