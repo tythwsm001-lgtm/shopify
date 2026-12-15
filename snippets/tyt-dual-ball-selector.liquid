@@ -1,20 +1,33 @@
 {% doc %}
-  Displays size, color and add-on controls for the existing single-option 049 variants.
-  @param {product} product - The 049 product.
+  Displays receiver size, optional ball colour, and add-on controls for combined ball mounts.
+  @param {product} product - The combined ball mount product.
   @param {object} section - Current product section.
+  @param {boolean} [show_ball_colour] - Whether to display a ball colour choice.
 {% enddoc %}
 {{ 'tyt-dual-ball-selector.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'tyt-dual-ball-selector.js' | asset_url }}" defer="defer"></script>
 <tyt-dual-ball-selector hidden data-section="{{ section.id }}" data-loading="{{ 'tyt_selector.loading' | t | escape }}" data-error="{{ 'tyt_selector.error' | t | escape }}" data-reset="{{ 'tyt_selector.reset' | t | escape }}" data-choose-size="{{ 'tyt_selector.choose_size' | t | escape }}">
   <script type="application/json" data-variants>{{ product.variants | json }}</script>
-  <fieldset data-dimension="size"><legend>1. {{ 'tyt_selector.size' | t }}</legend><div class="tyt-dual-choices">
+  {%- assign hitch_guide = pages['hitch-selection-guide'] -%}
+  <fieldset data-dimension="size" aria-labelledby="TytReceiverSize-{{ section.id }}">
+    <legend class="tyt-dual-size-legend">
+      <span class="tyt-dual-size-heading">
+        <span id="TytReceiverSize-{{ section.id }}">1. {{ 'tyt_selector.size' | t }}</span>
+        {%- if hitch_guide != blank -%}
+          <a class="tyt-dual-size-guide" href="{{ hitch_guide.url | escape }}">{{ 'tyt_selector.size_guide' | t }}</a>
+        {%- endif -%}
+      </span>
+    </legend>
+    <div class="tyt-dual-choices">
     <label><input type="radio" name="tyt-size-{{ section.id }}" value="2"><span>2″</span></label>
     <label><input type="radio" name="tyt-size-{{ section.id }}" value="2.5"><span>2.5″</span></label>
   </div></fieldset>
+  {%- if show_ball_colour -%}
   <fieldset data-dimension="color"><legend>2. {{ 'tyt_selector.color' | t }}</legend><div class="tyt-dual-choices">
     <label><input type="radio" name="tyt-color-{{ section.id }}" value="gold"><span class="tyt-dual-swatch tyt-dual-swatch--gold"></span><span>{{ 'tyt_selector.gold' | t }}</span></label>
     <label><input type="radio" name="tyt-color-{{ section.id }}" value="black"><span class="tyt-dual-swatch tyt-dual-swatch--black"></span><span>{{ 'tyt_selector.black' | t }}</span></label>
   </div></fieldset>
+  {%- endif -%}
   <fieldset data-dimension="addon"><legend>{{ 'tyt_selector.addon' | t }}</legend><div class="tyt-dual-choices tyt-dual-choices--addons">
     <label class="tyt-dual-choices__featured"><input type="radio" name="tyt-addon-{{ section.id }}" value="straps"><span>{{ 'tyt_selector.straps' | t }}</span></label>
     <label><input type="radio" name="tyt-addon-{{ section.id }}" value="rope"><span>{{ 'tyt_selector.rope' | t }}</span></label>

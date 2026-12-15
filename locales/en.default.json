@@ -10,6 +10,7 @@
 {
   "tyt_selector": {
     "size": "Receiver Size",
+    "size_guide": "Hitch Size Guide",
     "choose_size": "Choose your receiver size to continue.",
     "color": "Ball Colour",
     "addon": "Choose an Add-on",

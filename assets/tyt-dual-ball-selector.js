@@ -2,7 +2,11 @@ if (!customElements.get('tyt-dual-ball-selector')) {
   customElements.define('tyt-dual-ball-selector', class extends HTMLElement {
     connectedCallback() {
       this.root = this.closest('product-info');
-      const bases = {PP3PL30049:['2','gold'],TC09TY001:['2','black'],PP3PL30050:['2.5','gold'],TC09TY002:['2.5','black']};
+      const hasBallColour = Boolean(this.querySelector('[data-dimension="color"]'));
+      this.dimensions = hasBallColour ? ['size', 'color', 'addon'] : ['size', 'addon'];
+      const bases = hasBallColour
+        ? { PP3PL30049: ['2', 'gold'], TC09TY001: ['2', 'black'], PP3PL30050: ['2.5', 'gold'], TC09TY002: ['2.5', 'black'] }
+        : { PP3PL30039: ['2'], PP3PL30054: ['2.5'] };
       const addons = {'':'none',PP3PL440001:'straps','RC-1-30-BBL':'rope',B0GS57W3KL:'lock',PP3PL30046:'extender'};
       try {
         const raw = JSON.parse(this.querySelector('[data-variants]').textContent);
@@ -37,20 +41,20 @@ if (!customElements.get('tyt-dual-ball-selector')) {
       this.root?.classList.remove('tyt-dual-ready');
     }
     selected(){try{return JSON.parse(this.root.querySelector('variant-selects [data-selected-variant]').textContent);}catch{return null;}}
-    values(){return Object.fromEntries(['size','color','addon'].map(d=>[d,this.querySelector(`[data-dimension=${d}] input:checked`)?.value]));}
+    values(){return Object.fromEntries(this.dimensions.map(d=>[d,this.querySelector(`[data-dimension=${d}] input:checked`)?.value]));}
     matching(s){return this.variants.find(v=>v.size===s.size&&v.color===s.color&&v.addon===s.addon);}
     sync(confirmedSize = false){
       const v=this.variants.find(v=>v.id===this.selected()?.id);if(!v)return;
       if (confirmedSize) this.removeAttribute('data-awaiting-size');
       const awaitingSize = this.hasAttribute('data-awaiting-size');
       this.renderedId=v.id;clearTimeout(this.timer);this.busy=false;this.setAttribute('aria-busy','false');this.dataset.state='success';
-      for(const d of ['size','color','addon'])for(const input of this.querySelectorAll(`[data-dimension=${d}] input`))input.checked=!awaitingSize && input.value===v[d];
+      for(const d of this.dimensions)for(const input of this.querySelectorAll(`[data-dimension=${d}] input`))input.checked=!awaitingSize && input.value===v[d];
       this.availability();
       this.querySelector('.tyt-dual-status').textContent=awaitingSize ? this.dataset.chooseSize : this.wasReset ? this.dataset.reset : '';this.wasReset=false;
     }
     availability(){
       const s=this.values();
-      for(const d of ['size','color','addon'])for(const input of this.querySelectorAll(`[data-dimension=${d}] input`)){
+      for(const d of this.dimensions)for(const input of this.querySelectorAll(`[data-dimension=${d}] input`)){
         const candidate={...s,[d]:input.value};
         const available=d==='addon'?this.matching(candidate)?.available:this.variants.some(v=>v.size===candidate.size&&(d==='size'||v.color===candidate.color)&&v.available);
         input.disabled = !!this.busy || !available || (d !== 'size' && this.hasAttribute('data-awaiting-size'));
@@ -61,7 +65,7 @@ if (!customElements.get('tyt-dual-ball-selector')) {
       event.stopPropagation();if(!event.target.matches('input'))return;
       const s = this.values();
       if (this.hasAttribute('data-awaiting-size')) {
-        s.color = 'gold';
+        if (this.dimensions.includes('color')) s.color = 'gold';
         s.addon = 'none';
       }
       let v=this.matching(s);

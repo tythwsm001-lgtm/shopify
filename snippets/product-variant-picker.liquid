@@ -113,7 +113,12 @@
       {{ product.selected_or_first_available_variant | json }}
     </script>
   </variant-selects>
-  {%- if product.id == 8357399789754 and product.options.size == 1 -%}
-    {% render 'tyt-dual-ball-selector', product: product, section: section %}
+  {%- if product.options.size == 1 -%}
+    {%- case product.id -%}
+      {%- when 8357399789754 -%}
+        {% render 'tyt-dual-ball-selector', product: product, section: section, show_ball_colour: true %}
+      {%- when 8115102711994 -%}
+        {% render 'tyt-dual-ball-selector', product: product, section: section %}
+    {%- endcase -%}
   {%- endif -%}
 {%- endunless -%}
