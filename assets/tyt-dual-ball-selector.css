@@ -53,7 +53,20 @@ tyt-dual-ball-selector[data-state=error] .tyt-dual-status{color:var(--dual-error
   border-color: var(--dual-error);
 }
 
+tyt-dual-ball-selector[data-awaiting-size] [data-dimension="size"]:not(:has(input:checked)) label:has(input:enabled) {
+  border-color: #171717;
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  tyt-dual-ball-selector[data-awaiting-size] [data-dimension="size"]:not(:has(input:checked)) label:has(input:enabled) {
+    animation: tyt-receiver-size-pulse 1.8s ease-out infinite;
+  }
+
+  @keyframes tyt-receiver-size-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.32); }
+    72%, 100% { box-shadow: 0 0 0 4px rgba(0, 0, 0, 0); }
+  }
+
   .tyt-dual-choices--addons .tyt-dual-choices__featured:has(input:enabled:not(:checked))::after {
     position: absolute;
     inset: -1px;
