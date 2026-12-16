@@ -66,7 +66,7 @@ if (!customElements.get('tyt-dual-ball-selector')) {
       const s = this.values();
       if (this.hasAttribute('data-awaiting-size')) {
         if (this.dimensions.includes('color')) s.color = 'gold';
-        s.addon = 'none';
+        s.addon = 'straps';
       }
       let v=this.matching(s);
       this.wasReset=false;
